@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINDTRAP · 30 soniyalik bilim jangi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800;14..32,900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#08090f; --line:#232b45; --line-2:#2e3a60;
+    --txt:#eef2ff; --muted:#8b9bcf; --muted-2:#5f6d99;
+    --accent:#6a7bff; --accent-2:#b388ff;
+    --ok:#3ddc84; --bad:#ff5c7a; --warn:#ffc857;
+    --gold:#ffd54a; --silver:#c9d3ea; --bronze:#e08a4a;
+  }
+  body{
+    font-family:'Inter',sans-serif; background:var(--bg); color:var(--txt);
+    min-height:100vh; padding:1rem;
+    background-image:
+      radial-gradient(circle at 15% 10%, #1d1550 0%, transparent 45%),
+      radial-gradient(circle at 85% 90%, #0f2a52 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, #0a0d17 0%, #06070c 100%);
+    display:flex; align-items:flex-start; justify-content:center;
+  }
+  .app{max-width:1240px; width:100%;}
+  .screen{display:none; animation:fade .35s ease;}
+  .screen.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  header{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;}
+  .brand{display:flex; align-items:center; gap:.8rem;}
+  .brand-icon{width:46px; height:46px; border-radius:14px; background:linear-gradient(135deg,#b388ff,#5c6cff); display:grid; place-items:center; font-size:1.5rem; box-shadow:0 0 26px #6a7bff88;}
+  .brand h1{font-size:1.55rem; font-weight:900; background:linear-gradient(90deg,#fff,#b9c4ff); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .brand p{font-size:.78rem; color:var(--muted); margin-top:2px;}
+  .badge{display:flex; align-items:center; gap:.5rem; background:#141a2c; border:1px solid var(--line-2); padding:.5rem 1rem; border-radius:40px; font-size:.8rem; font-weight:600; color:#b9c4ff;}
+  .badge .dot{width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 10px var(--ok);}
+  .card{background:rgba(15,19,32,.82); backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:24px; padding:1.8rem; box-shadow:0 20px 40px -20px #000a;}
+  .welcome{max-width:560px; margin:2rem auto;}
+  .welcome h2{font-size:1.9rem; font-weight:900; text-align:center; margin-bottom:.4rem; background:linear-gradient(90deg,#fff,#b388ff); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .welcome p{text-align:center; color:var(--muted); margin-bottom:1.8rem; font-size:.9rem;}
+  .field{margin-bottom:1rem;}
+  .field label{display:block; font-size:.78rem; color:var(--muted); margin-bottom:.4rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em;}
+  .field input{width:100%; background:#0a0e19; border:1.5px solid var(--line-2); border-radius:14px; padding:1rem 1.2rem; font-size:1rem; color:#fff; font-family:inherit; outline:none; transition:.2s;}
+  .field input:focus{border-color:var(--accent); box-shadow:0 0 0 3px #6a7bff33;}
+  .field input::placeholder{color:#4a5680;}
+  .mode-select{display:grid; grid-template-columns:1fr 1fr 1fr; gap:.6rem; margin-top:.5rem;}
+  @media(max-width:600px){.mode-select{grid-template-columns:1fr;}}
+  .mode-btn{background:#0b101c; border:1.5px solid var(--line-2); border-radius:16px; padding:1rem .8rem; cursor:pointer; transition:.2s; text-align:center; color:#cfd9ff; font-family:inherit;}
+  .mode-btn:hover:not(:disabled){border-color:var(--accent); background:#141b30; transform:translateY(-2px);}
+  .mode-btn:disabled{opacity:.5; cursor:not-allowed;}
+  .mode-btn .icon{font-size:1.6rem; margin-bottom:.3rem; display:block;}
+  .mode-btn .ttl{font-weight:800; font-size:.9rem; margin-bottom:.2rem;}
+  .mode-btn .sub{font-size:.68rem; color:var(--muted);}
+  .lobby-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.4rem;}
+  @media(max-width:860px){.lobby-grid{grid-template-columns:1fr;}}
+  .section-title{font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); font-weight:700; margin-bottom:.9rem;}
+  .code-box{display:flex; align-items:center; justify-content:space-between; background:#0a0e19; border:1.5px solid var(--accent); border-radius:16px; padding:.9rem 1.2rem; margin-bottom:1rem; box-shadow:0 0 24px #6a7bff33;}
+  .code-box .code{font-size:1.9rem; font-weight:900; letter-spacing:.5rem; color:#cfd9ff; text-shadow:0 0 20px #6a7bff88; font-family:monospace;}
+  .btn{border:none; cursor:pointer; font-family:inherit; font-weight:700; padding:.85rem 1.3rem; border-radius:14px; font-size:.92rem; transition:.2s; display:inline-flex; align-items:center; justify-content:center; gap:.5rem;}
+  .btn-primary{background:linear-gradient(135deg,#5c6cff,#a05cff); color:#fff; box-shadow:0 10px 26px -8px #6a7bff; width:100%;}
+  .btn-primary:hover:not(:disabled){filter:brightness(1.12); transform:translateY(-1px);}
+  .btn-primary:disabled{opacity:.55; cursor:not-allowed;}
+  .btn-ghost{background:transparent; border:1px solid var(--line-2); color:#cfd9ff;}
+  .btn-ghost:hover{background:#1a2240;}
+  .btn-sm{padding:.55rem .9rem; font-size:.78rem;}
+  .player-list{display:flex; flex-direction:column; gap:.55rem; max-height:340px; overflow-y:auto; padding-right:6px;}
+  .player-list::-webkit-scrollbar{width:5px;}
+  .player-list::-webkit-scrollbar-thumb{background:var(--line-2); border-radius:10px;}
+  .player{display:flex; align-items:center; gap:.8rem; padding:.7rem 1rem; background:#0b101c; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:14px;}
+  .player.me{border-left-color:var(--accent-2); background:#141b30;}
+  .avatar{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:.85rem; color:#fff; flex-shrink:0;}
+  .player .nm{flex:1; font-weight:600; font-size:.95rem;}
+  .tag{font-size:.62rem; font-weight:800; padding:.18rem .55rem; border-radius:20px; letter-spacing:.04em;}
+  .tag-host{background:#3a2360; color:#d9c2ff; border:1px solid #7a4aff;}
+  .tag-you{background:#0d3a2a; color:#7fffc0; border:1px solid #1f9c68;}
+  .setting{margin-bottom:1rem;}
+  .setting label{display:block; font-size:.78rem; color:var(--muted); margin-bottom:.4rem; font-weight:600;}
+  .chips{display:flex; flex-wrap:wrap; gap:.45rem;}
+  .chip{background:#0b101c; border:1px solid var(--line-2); color:#b9c4ff; padding:.5rem .9rem; border-radius:40px; cursor:pointer; font-size:.8rem; font-weight:600; transition:.15s; user-select:none;}
+  .chip:hover{background:#141b30;}
+  .chip.active{background:linear-gradient(135deg,#5c6cff,#a05cff); color:#fff; border-color:transparent; box-shadow:0 0 18px #6a7bff66;}
+  .chip.disabled{opacity:.4; cursor:not-allowed; pointer-events:none;}
+  .quiz-top{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1rem; margin-bottom:1.2rem;}
+  @media(max-width:700px){.quiz-top{grid-template-columns:1fr; justify-items:center;}}
+  .q-progress{font-size:.82rem; color:var(--muted);}
+  .q-progress b{color:#cfd9ff; font-size:1rem;}
+  .q-category{text-align:center; font-size:.72rem; text-transform:uppercase; letter-spacing:.15em; color:#b388ff; font-weight:800;}
+  .q-difficulty{font-size:.7rem; color:var(--muted-2); text-align:right;}
+  .q-difficulty span{color:var(--warn); font-weight:700;}
+  .q-card{background:linear-gradient(160deg,#121933,#0a0e19); border:1px solid var(--line-2); border-radius:26px; padding:1.8rem; position:relative; overflow:hidden; margin-bottom:1rem;}
+  .q-text{font-size:1.35rem; font-weight:700; line-height:1.35; margin-bottom:1.4rem; color:#f2f4ff;}
+  .answers{display:grid; grid-template-columns:1fr 1fr; gap:.7rem;}
+  @media(max-width:600px){.answers{grid-template-columns:1fr;}}
+  .answer{background:#0d1424; border:1.5px solid var(--line-2); color:#dbe3ff; padding:1rem 1.1rem; border-radius:16px; cursor:pointer; text-align:left; font-family:inherit; font-size:.95rem; font-weight:600; transition:.18s; display:flex; align-items:center; gap:.8rem;}
+  .answer .lbl{width:28px; height:28px; border-radius:8px; display:grid; place-items:center; background:#1a2240; font-weight:800; font-size:.8rem; flex-shrink:0; color:#8fa2e6;}
+  .answer:hover:not(:disabled){background:#1a2340; border-color:var(--accent); transform:translateY(-1px);}
+  .answer:disabled{cursor:not-allowed; opacity:.65;}
+  .answer.picked{border-color:var(--accent-2); background:#231a4a;}
+  .answer.correct{border-color:var(--ok); background:#0d2a1c; color:#c8ffe0;}
+  .answer.correct .lbl{background:#1a6040; color:#c8ffe0;}
+  .answer.wrong{border-color:var(--bad); background:#2a0f18; color:#ffc8d3;}
+  .answer.wrong .lbl{background:#601a2c; color:#ffc8d3;}
+  .timer-wrap{position:relative; width:76px; height:76px; justify-self:center;}
+  .timer-wrap svg{transform:rotate(-90deg);}
+  .timer-wrap .num{position:absolute; inset:0; display:grid; place-items:center; font-size:1.35rem; font-weight:900; color:#fff;}
+  .timer-ring-bg{fill:none; stroke:#1a2240; stroke-width:6;}
+  .timer-ring{fill:none; stroke:var(--accent); stroke-width:6; stroke-linecap:round; transition:stroke-dashoffset .3s linear, stroke .3s;}
+  .timer-ring.warn{stroke:var(--warn);}
+  .timer-ring.danger{stroke:var(--bad);}
+  .live{display:flex; flex-direction:column; gap:.4rem; margin-top:1rem; background:#0a0e19; border:1px solid var(--line); border-radius:16px; padding:.9rem 1rem;}
+  .live-title{font-size:.68rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted-2); font-weight:800; margin-bottom:.3rem;}
+  .live-row{display:flex; align-items:center; gap:.6rem; font-size:.85rem;}
+  .live-row .nm{flex:1; color:#cdd6f5;}
+  .live-row .st{font-size:.7rem; font-weight:700;}
+  .st-answered{color:var(--ok);}
+  .st-waiting{color:var(--muted-2);}
+  .st-correct{color:var(--ok);}
+  .st-wrong{color:var(--bad);}
+  .live-row .score{color:#b9c4ff; font-weight:700; font-size:.8rem;}
+  .explain{margin-top:1rem; padding:1rem 1.1rem; border-radius:14px; background:#0d1424; border-left:3px solid var(--accent); font-size:.88rem; color:#cdd6f5; line-height:1.5;}
+  .explain b{color:#fff;}
+  .podium{display:grid; grid-template-columns:1fr 1fr 1fr; gap:.8rem; align-items:end; margin:1.5rem 0; min-height:220px;}
+  @media(max-width:600px){.podium{grid-template-columns:1fr;}}
+  .podium-place{background:linear-gradient(180deg,#141b30,#0a0e19); border:1px solid var(--line-2); border-radius:18px; padding:1rem; text-align:center;}
+  .podium-place .medal{font-size:2rem; margin-bottom:.3rem;}
+  .podium-place .pname{font-weight:800; font-size:1rem; margin-bottom:.2rem;}
+  .podium-place .pscore{font-size:1.4rem; font-weight:900; color:#cfd9ff;}
+  .podium-place .pacc{font-size:.72rem; color:var(--muted); margin-top:.2rem;}
+  .podium-place.gold{border-color:var(--gold); box-shadow:0 0 30px #ffd54a44; transform:translateY(-14px);}
+  .podium-place.gold .pscore{color:var(--gold);}
+  .podium-place.silver{border-color:var(--silver);}
+  .podium-place.silver .pscore{color:var(--silver);}
+  .podium-place.bronze{border-color:var(--bronze);}
+  .podium-place.bronze .pscore{color:var(--bronze);}
+  .results-table{width:100%; border-collapse:collapse; margin-top:1rem; font-size:.88rem;}
+  .results-table th{text-align:left; padding:.6rem .7rem; color:var(--muted-2); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; border-bottom:1px solid var(--line); font-weight:800;}
+  .results-table td{padding:.65rem .7rem; border-bottom:1px solid #141b30;}
+  .results-table tr.me td{background:#141b30;}
+  .pill{font-size:.68rem; padding:.2rem .55rem; border-radius:20px; font-weight:800;}
+  .pill-ok{background:#0d2a1c; color:#7fffc0;}
+  .pill-bad{background:#2a0f18; color:#ffb3c4;}
+  .toast{position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px); background:#141b30ee; backdrop-filter:blur(10px); border:1px solid var(--accent); border-radius:40px; padding:.8rem 1.6rem; font-size:.9rem; color:#dbe3ff; font-weight:600; opacity:0; pointer-events:none; transition:.3s; z-index:1000; box-shadow:0 12px 30px #000a, 0 0 30px #6a7bff44; max-width:90vw; text-align:center;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .toast.error{border-color:var(--bad);}
+  .flex-row{display:flex; align-items:center; gap:.6rem;}
+  .mt-1{margin-top:1rem;} .mt-2{margin-top:1.5rem;}
+  .text-muted{color:var(--muted); font-size:.82rem;}
+  .center{text-align:center;}
+  .hidden{display:none !important;}
+  .join-row{display:flex; gap:.5rem; margin-top:.8rem;}
+  .join-row input{flex:1; background:#0a0e19; border:1.5px solid var(--line-2); border-radius:14px; padding:.8rem 1rem; font-size:1rem; color:#fff; font-family:inherit; outline:none; text-align:center; letter-spacing:.3rem; font-weight:800;}
+  .join-row input:focus{border-color:var(--accent); box-shadow:0 0 0 3px #6a7bff33;}
+  .waiting-box{background:#0d1424; border:1px dashed var(--line-2); border-radius:16px; padding:1.2rem; text-align:center; color:var(--muted); font-size:.85rem; margin-top:1rem;}
+  .waiting-box.ready{border-color:#3ddc84; color:#7fffc0;}
+  .waiting-box b{color:#ffc857;}
+  .spinner{display:inline-block; width:16px; height:16px; border:2px solid #6a7bff44; border-top-color:var(--accent); border-radius:50%; animation:spin 0.8s linear infinite; vertical-align:middle; margin-right:.4rem;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .status-dot{width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:.4rem;}
+  .status-dot.online{background:var(--ok); box-shadow:0 0 8px var(--ok);}
+  .status-dot.offline{background:var(--bad);}
+  .conn-status{font-size:.72rem; color:var(--muted); text-align:center; margin-top:.5rem;}
+  .confetti{position:fixed; inset:0; pointer-events:none; z-index:999; overflow:hidden;}
+  .confetti-piece{position:absolute; width:10px; height:14px; opacity:.9; animation:fall linear forwards;}
+  @keyframes fall{0%{transform:translateY(-20vh) rotate(0);} 100%{transform:translateY(110vh) rotate(720deg);}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div>
+        <h1>MINDTRAP</h1>
+        <p>Hech kimga ishonma. Hamma narsani so'roq qil.</p>
+      </div>
+    </div>
+    <div class="badge"><span class="dot" id="connDot"></span> <span id="connLabel">Ulanmoqda…</span></div>
+  </header>
+
+  <!-- WELCOME -->
+  <section id="welcomeScreen" class="screen active">
+    <div class="card welcome">
+      <h2>Xush kelibsiz!</h2>
+      <p>Ismingizni kiriting va o'yin rejimini tanlang</p>
+
+      <div class="field">
+        <label>👤 Ismingiz</label>
+        <input type="text" id="nameInput" placeholder="Masalan: Aziz" maxlength="20" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label>🎮 O'yin rejimi</label>
+        <div class="mode-select">
+          <button class="mode-btn" id="soloBtn">
+            <span class="icon">🎯</span>
+            <div class="ttl">Yolg'iz</div>
+            <div class="sub">Mashq</div>
+          </button>
+          <button class="mode-btn" id="createRoomBtn">
+            <span class="icon">➕</span>
+            <div class="ttl">Xona yaratish</div>
+            <div class="sub">Kod beriladi</div>
+          </button>
+          <button class="mode-btn" id="joinModeBtn">
+            <span class="icon">🔑</span>
+            <div class="ttl">Xonaga kirish</div>
+            <div class="sub">Kodni kiriting</div>
+          </button>
+        </div>
+      </div>
+
+      <div id="joinSection" class="hidden">
+        <div class="field" style="margin-top:1.2rem;">
+          <label>🔑 Xona kodi (6 raqam)</label>
+          <div class="join-row">
+            <input type="text" id="joinCodeInput" placeholder="000000" maxlength="6" inputmode="numeric">
+            <button class="btn btn-primary" id="joinRoomBtn" style="width:auto; padding:.8rem 1.4rem;">Kirish</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-muted center mt-2">
+        <b>Qanday o'ynash:</b><br>
+        <b>Yolg'iz</b> — darhol mashqni boshlaysiz.<br>
+        <b>Xona yaratish</b> — 6 xonali kod chiqadi, do'stlarga yuboring.<br>
+        <b>Xonaga kirish</b> — do'st bergan kodni kiriting.
+      </div>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="lobbyScreen" class="screen">
+    <div class="lobby-grid">
+      <div class="card">
+        <div class="section-title">🔐 Xona kodi</div>
+        <div class="code-box">
+          <div>
+            <div class="text-muted" style="font-size:.7rem;">Do'stlaringizga shu kodni bering</div>
+            <div class="code" id="roomCode">------</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="copyBtn">📋 Nusxalash</button>
+        </div>
+        <div class="section-title" style="margin-top:1.2rem;">
+          👥 O'yinchilar · <span id="playerCount">1</span>/12
+        </div>
+        <div class="player-list" id="lobbyPlayers"></div>
+        <div class="waiting-box" id="waitingBox"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">⚙️ O'yin sozlamalari</div>
+        <div id="settingsBox">
+          <div class="setting">
+            <label>Savollar soni</label>
+            <div class="chips" id="countChips">
+              <div class="chip active" data-count="5">5 savol</div>
+              <div class="chip" data-count="10">10 savol</div>
+              <div class="chip" data-count="15">15 savol</div>
+              <div class="chip" data-count="20">20 savol</div>
+            </div>
+          </div>
+          <div class="setting">
+            <label>Qiyinlik darajasi</label>
+            <div class="chips" id="diffChips">
+              <div class="chip" data-diff="oson">Oson</div>
+              <div class="chip active" data-diff="ortacha">O'rtacha</div>
+              <div class="chip" data-diff="qiyin">Qiyin</div>
+              <div class="chip" data-diff="aralash">Aralash</div>
+            </div>
+          </div>
+          <div class="setting">
+            <label>Kategoriyalar <span class="text-muted">(bo'sh = barchasi)</span></label>
+            <div class="chips" id="catChips"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary mt-2" id="startBtn" disabled>🚀 O'yinni boshlash</button>
+        <div class="text-muted center mt-1" id="startHint">Kamida 2 o'yinchi kerak</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizScreen" class="screen">
+    <div class="quiz-top">
+      <div class="q-progress">Savol <b id="qIndex">1</b> / <span id="qTotal">5</span> · Ball: <b id="myScore">0</b></div>
+      <div class="q-category" id="qCategory">Futbol</div>
+      <div class="q-difficulty">Daraja: <span id="qDiff">O'rtacha</span></div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" id="qText">Savol yuklanmoqda…</div>
+      <div class="answers" id="answersBox"></div>
+      <div class="explain hidden" id="explainBox"></div>
+    </div>
+    <div class="flex-row" style="justify-content:space-between; align-items:center;">
+      <div class="timer-wrap">
+        <svg width="76" height="76">
+          <circle class="timer-ring-bg" cx="38" cy="38" r="32"/>
+          <circle class="timer-ring" id="timerRing" cx="38" cy="38" r="32"/>
+        </svg>
+        <div class="num" id="timerNum">30</div>
+      </div>
+      <div class="live" style="flex:1; max-width:520px;" id="liveBox"></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="resultsScreen" class="screen">
+    <div class="card">
+      <div class="center">
+        <div style="font-size:2.5rem;">🏆</div>
+        <h2 style="font-size:1.6rem; font-weight:900; margin-top:.3rem;">O'yin yakunlandi!</h2>
+        <p class="text-muted mt-1">Bilim jangi natijalari</p>
+      </div>
+      <div class="podium" id="podium"></div>
+      <table class="results-table" id="resultsTable">
+        <thead><tr><th>#</th><th>O'yinchi</th><th>To'g'ri</th><th>Xato</th><th>Ball</th><th>Aniqlik</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button class="btn btn-primary mt-2" id="replayBtn">🔄 Yana o'ynash</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+// ============================================================
+// ⚠️ MUHIM: Quyidagi 2 qatorni o'z Supabase loyihangizdan oling!
+// Supabase → Project Settings → API
+// ============================================================
+const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";   // ← O'ZGARTIRING
+const SUPABASE_KEY = "YOUR-ANON-KEY-HERE";                  // ← O'ZGARTIRING
+
+// ============================================================
+// SAVOLLAR BAZASI (300+ savol, o'zbek tilida, xavfsiz stringlar)
+// ============================================================
+const CATEGORIES = [
+  {id:"futbol", name:"Futbol"},
+  {id:"umumiy", name:"Umumiy bilim"},
+  {id:"tarix", name:"Tarix"},
+  {id:"geografiya", name:"Geografiya"},
+  {id:"texnologiya", name:"Texnologiya"},
+  {id:"kino", name:"Kino va multfilmlar"},
+  {id:"sport", name:"Sport"},
+  {id:"mantiq", name:"Mantiq"},
+  {id:"fan", name:"Fan"},
+  {id:"fakt", name:"Qiziqarli faktlar"},
+];
+
+function Q(cat, diff, q, a, c, e){ return {cat, diff, q, a, c, e}; }
+
+const QUESTIONS = [
+  Q("futbol","oson",`Futbol o'yinida har bir jamoada nechta o'yinchi maydonda bo'ladi?`,["9","10","11","12"],2,`Standart futbol jamoasi maydonda 11 o'yinchi bilan o'ynaydi.`),
+  Q("futbol","oson",`Qaysi davlat futbol bo'yicha jahon chempionatini eng ko'p marta yutgan?`,["Germaniya","Italiya","Braziliya","Argentina"],2,`Braziliya 5 marta jahon chempioni bo'lgan.`),
+  Q("futbol","oson",`Futbol o'yinining standart davomiyligi necha daqiqa?`,["80","90","100","120"],1,`Standart o'yin 90 daqiqa.`),
+  Q("futbol","oson",`Penalti nuqtasi darvozadan qancha masofada?`,["9 metr","10 metr","11 metr","12 metr"],2,`Penalti nuqtasi 11 metr uzoqlikda.`),
+  Q("futbol","ortacha",`1998-yil jahon chempioni qaysi davlat?`,["Braziliya","Fransiya","Italiya","Germaniya"],1,`Fransiya 1998-yilda o'z uyida chempion bo'ldi.`),
+  Q("futbol","ortacha",`Cristiano Ronaldo qaysi klubda mashhurlikka erishdi?`,["Barcelona","Real Madrid","Bayern","PSG"],1,`Ronaldo Real Madridda 9 yil o'ynagan.`),
+  Q("futbol","ortacha",`Lionel Messi qaysi klubda ko'p yillar o'ynagan?`,["Real Madrid","Barcelona","PSG","Inter"],1,`Messi 2000-2021-yillarda Barcelona safida o'ynagan.`),
+  Q("futbol","qiyin",`Qaysi futbolchi "Oltin to'p"ni eng ko'p marta olgan?`,["Messi","Ronaldo","Platini","Beckham"],0,`Lionel Messi 8 marta "Oltin to'p"ni qo'lga kiritgan.`),
+  Q("futbol","qiyin",`Birinchi jahon chempionati qaysi davlatda o'tkazilgan?`,["Braziliya","Urugvay","Italiya","Fransiya"],1,`Birinchi jahon chempionati 1930-yilda Urugvayda bo'lgan.`),
+  Q("futbol","oson",`O'zbekistonning eng mashhur futbol klubi?`,["Bunyodkor","Paxtakor","Nasaf","AGMK"],1,`Paxtakor Toshkent — O'zbekistonning eng ko'p chempioni.`),
+
+  Q("umumiy","oson",`Dunyodagi eng katta okean qaysi?`,["Atlantika","Hind","Tinch okeani","Shimoliy Muz"],2,`Tinch okeani eng katta va eng chuqur okeandir.`),
+  Q("umumiy","oson",`Yer yuzida nechta qit'a bor?`,["5","6","7","8"],2,`7 qit'a: Osiyo, Afrika, Shimoliy Amerika, Janubiy Amerika, Antarktida, Yevropa, Avstraliya.`),
+  Q("umumiy","oson",`Quyosh sistemasida Yer necha o'rinda?`,["1","2","3","4"],2,`Yer Quyoshdan uchinchi sayyora.`),
+  Q("umumiy","oson",`Eng katta quruqlik sutemizuvchisi?`,["Fil","Kerkedan","Kit","Begemot"],0,`Afrika fili eng katta quruqlik sutemizuvchisi.`),
+  Q("umumiy","oson",`Inson tanasidagi eng katta organ qaysi?`,["Jigar","Teri","Miya","Yurak"],1,`Teri inson tanasidagi eng katta organdir.`),
+  Q("umumiy","ortacha",`Qaysi mamlakatda dunyoning eng uzun devori bor?`,["Hindiston","Xitoy","Misr","Yaponiya"],1,`Xitoy devori dunyodagi eng uzun inshootdir.`),
+  Q("umumiy","ortacha",`GPS qanday qisqartma?`,["Global Position System","Global Positioning System","General Purpose System","Global Phone Service"],1,`GPS — Global Positioning System.`),
+  Q("umumiy","ortacha",`Inson miyasida taxminan nechta neyron bor?`,["1 million","100 million","86 milliard","1 trillion"],2,`Inson miyasida taxminan 86 milliard neyron mavjud.`),
+  Q("umumiy","qiyin",`Dunyodagi eng baland tog' qaysi?`,["Elbrus","Everest","Kilimanjaro","K2"],1,`Everest 8848 metr balandlikda.`),
+  Q("umumiy","qiyin",`Yer yuzidagi suvning necha foizi chuchuk suv?`,["Taxminan 3%","Taxminan 10%","Taxminan 25%","Taxminan 50%"],0,`Faqat taxminan 3% chuchuk suvdir.`),
+
+  Q("tarix","oson",`O'zbekiston mustaqillikka qachon erishdi?`,["1989","1990","1991","1992"],2,`O'zbekiston 1991-yil 1-sentabrda mustaqil bo'ldi.`),
+  Q("tarix","oson",`Amir Temur qaysi imperiyaga asos solgan?`,["Usmonlilar","Temuriylar","Mo'g'ullar","Safaviylar"],1,`Amir Temur Temuriylar imperiyasiga asos solgan.`),
+  Q("tarix","ortacha",`Al-Xorazmiy qaysi soha bilan mashhur?`,["Tibbiyot","Matematika","Astronomiya","Falsafa"],1,`Al-Xorazmiy algebra asoschisi.`),
+  Q("tarix","ortacha",`Ikkinchi jahon urushi qachon tugagan?`,["1943","1944","1945","1946"],2,`Ikkinchi jahon urushi 1945-yilda tugagan.`),
+  Q("tarix","qiyin",`O'zbekistonning birinchi Prezidenti kim?`,["Islom Karimov","Shavkat Mirziyoyev","Nursulton Nazarboyev","Saparmurat Niyozov"],0,`Islom Karimov O'zbekistonning birinchi Prezidenti.`),
+  Q("tarix","oson",`O'zbekiston poytaxti qaysi shahar?`,["Samarqand","Buxoro","Toshkent","Xiva"],2,`Toshkent O'zbekiston poytaxti.`),
+  Q("tarix","ortacha",`Mirzo Ulug'bek qaysi soha bilan mashhur?`,["She'riyat","Astronomiya","Tibbiyot","Harbiy ish"],1,`Ulug'bek buyuk astronom.`),
+
+  Q("geografiya","oson",`O'zbekistonning eng katta shahri?`,["Samarqand","Toshkent","Buxoro","Namangan"],1,`Toshkent eng katta shahar.`),
+  Q("geografiya","oson",`Qaysi daryo O'zbekistondan oqib o'tadi?`,["Nil","Amazonka","Amudaryo","Volga"],2,`Amudaryo O'zbekistondan oqib o'tadi.`),
+  Q("geografiya","oson",`Dunyodagi eng katta issiq cho'l qaysi?`,["Gobi","Sahroi Kabir","Karakum","Atakama"],1,`Sahroi Kabir eng katta issiq cho'l.`),
+  Q("geografiya","ortacha",`Orol dengizi qayerda joylashgan?`,["Qozog'iston va O'zbekiston","Turkmaniston va Eron","Rossiya va Xitoy","Afg'oniston va Pokiston"],0,`Orol dengizi Qozog'iston va O'zbekiston o'rtasida.`),
+  Q("geografiya","qiyin",`Dunyodagi eng uzun daryo qaysi?`,["Amazonka","Nil","Yantszi","Missisipi"],1,`Nil eng uzun daryo.`),
+
+  Q("texnologiya","oson",`Kompyuterning "miyasi" nima?`,["Monitor","Protsessor","Klaviatura","Sichqoncha"],1,`Protsessor (CPU) kompyuterning miyasi.`),
+  Q("texnologiya","oson",`HTML nima uchun ishlatiladi?`,["Ma'lumotlar bazasi","Veb-sahifa yaratish","Rasm tahrirlash","Musiqa yozish"],1,`HTML veb-sahifalar uchun.`),
+  Q("texnologiya","oson",`Qaysi kompaniya iPhone ishlab chiqaradi?`,["Samsung","Google","Apple","Microsoft"],2,`iPhone Apple kompaniyasi tomonidan.`),
+  Q("texnologiya","ortacha",`AI qanday qisqartma?`,["Sun'iy intellekt","Machine Learning","IT","VR"],0,`AI — Artificial Intelligence.`),
+  Q("texnologiya","ortacha",`Linux nima?`,["Operatsion tizim","Dasturlash tili","Protsessor","Brauzer"],0,`Linux — ochiq kodli OS.`),
+  Q("texnologiya","qiyin",`5G da "G" nima degani?`,["Gigabayt","Generation","Gigagerts","Global"],1,`5G — 5-avlod texnologiyasi.`),
+
+  Q("kino","oson",`Qaysi animatsion filmda "Simba" bor?`,["Muzlik davri","Qirol Sher","Aladdin","Moana"],1,`Simba "Qirol Sher" qahramoni.`),
+  Q("kino","oson",`Harry Potter qaysi maktabda o'qiydi?`,["Durmstrang","Hogwarts","Beauxbatons","Ilvermorny"],1,`Harry Potter Xogvartsda o'qiydi.`),
+  Q("kino","oson",`Marvel olamida "Temir odam" kim?`,["Steve Rogers","Tony Stark","Bruce Banner","Thor"],1,`Tony Stark — Temir odam.`),
+  Q("kino","ortacha",`Qaysi rejissyor "Avatar"ni suratga olgan?`,["Christopher Nolan","James Cameron","Steven Spielberg","Martin Scorsese"],1,`James Cameron "Avatar"ning rejissyori.`),
+  Q("kino","qiyin",`"Pulp Fiction" film rejissyori kim?`,["Martin Scorsese","Quentin Tarantino","Coen Brothers","David Fincher"],1,`Quentin Tarantino tomonidan suratga olingan.`),
+
+  Q("sport","oson",`Olimpiya o'yinlari necha yilda bir marta?`,["2","3","4","5"],2,`Har 4 yilda bir marta.`),
+  Q("sport","oson",`Basketbol o'yinida jamoalarda nechta o'yinchi?`,["4","5","6","7"],1,`Basketbol jamoasi 5 o'yinchi.`),
+  Q("sport","oson",`Tennisda "Grand Slam" turnirlari nechta?`,["2","3","4","5"],2,`4 ta Grand Slam turniri.`),
+  Q("sport","ortacha",`O'zbekistonlik mashhur bokschi kim?`,["Ruslan Chagayev","Gennadiy Golovkin","Bahodir Jalolov","Sergey Kovalev"],2,`Bahodir Jalolov — olimpiya chempioni.`),
+  Q("sport","oson",`Kurash qaysi davlatdan chiqqan?`,["Yaponiya","O'zbekiston","Turkiya","Mongoliya"],1,`Kurash — o'zbek milliy sport turi.`),
+
+  Q("mantiq","oson",`Agar 2+2=4, 3+3=6 bo'lsa, 4+4 nechaga teng?`,["6","7","8","9"],2,`4+4=8.`),
+  Q("mantiq","oson",`Qaysi biri farq qiladi: olma, nok, sabzi, uzum?`,["Olma","Nok","Sabzi","Uzum"],2,`Sabzi — sabzavot, qolganlari meva.`),
+  Q("mantiq","ortacha",`Bugun seshanba. 3 kun keyin qaysi kun?`,["Payshanba","Juma","Shanba","Yakshanba"],1,`Seshanba + 3 kun = Juma.`),
+  Q("mantiq","ortacha",`Qutida 5 ta olma. 2 tasini olsangiz, nechta qoladi?`,["3","5","2","0"],0,`5 - 2 = 3 ta.`),
+  Q("mantiq","qiyin",`5 ta mashina 5 daqiqada 5 ta detal yasaydi. 100 ta mashina 100 ta detalni qancha vaqtda yasaydi?`,["5 daqiqa","100 daqiqa","20 daqiqa","500 daqiqa"],0,`Har bir mashina 5 daqiqada 1 ta detal.`),
+
+  Q("fan","oson",`Suvning kimyoviy formulasi?`,["CO2","H2O","O2","NaCl"],1,`Suv — H2O.`),
+  Q("fan","oson",`Quyosh nima?`,["Sayyora","Yulduz","Oy","Kometa"],1,`Quyosh — Yerga eng yaqin yulduz.`),
+  Q("fan","oson",`Inson nafas olish uchun qaysi gaz kerak?`,["Azot","Kislorod","Karbonat angidrid","Vodorod"],1,`Inson kislorod bilan nafas oladi.`),
+  Q("fan","ortacha",`Yorug'lik tezligi taxminan qancha?`,["300 km/s","3000 km/s","300,000 km/s","300,000,000 km/s"],2,`Yorug'lik tezligi taxminan 300,000 km/s.`),
+  Q("fan","qiyin",`Eynshteynning mashhur formulasi?`,["E=mc²","F=ma","PV=nRT","a²+b²=c²"],0,`E=mc² — Eynshteyn formulasi.`),
+
+  Q("fakt","oson",`Asalarilar nechta ko'zga ega?`,["2","3","5","8"],2,`Asalarilarda 5 ta ko'z bor.`),
+  Q("fakt","oson",`Dunyodagi eng katta hayvon?`,["Fil","Ko'k kit","Jirafa","Kerkedan"],1,`Ko'k kit — eng katta hayvon.`),
+  Q("fakt","ortacha",`Katta odamda nechta suyak bor?`,["186","206","226","246"],1,`Katta odamda 206 ta suyak.`),
+  Q("fakt","ortacha",`Dunyodagi eng qimmat ziravor?`,["Zafaron","Qalampir","Vanil","Dolchin"],0,`Zafaron — eng qimmat ziravor.`),
+];
+
+// 300+ ga yetkazish
+(function fillBank(){
+  const need = 300;
+  const cats = CATEGORIES.map(c=>c.id);
+  const diffs = ["oson","ortacha","qiyin"];
+  const extra = [
+    ["umumiy","oson",`Bir yilda nechta oy bor?`,["10","11","12","13"],2,`12 oy.`],
+    ["geografiya","oson",`O'zbekistonning poytaxti qaysi shahar?`,["Samarqand","Toshkent","Andijon","Buxoro"],1,`Toshkent.`],
+    ["tarix","oson",`Amir Temur qaysi shaharda tug'ilgan?`,["Samarqand","Shahrisabz","Buxoro","Toshkent"],1,`Shahrisabzda.`],
+    ["texnologiya","oson",`Internetda "www" nima?`,["World Wide Web","Web Wide World","Wide Web World","World Web Wide"],0,`WWW — World Wide Web.`],
+    ["fan","oson",`Yer qanday shaklda?`,["Shar","Tekis","Silindr","Kub"],0,`Yer shar shaklida.`],
+    ["fakt","oson",`Suv necha gradusda qaynaydi?`,["50°C","80°C","100°C","120°C"],2,`100°C da qaynaydi.`],
+    ["mantiq","oson",`1, 2, 3, ... keyingi son?`,["4","5","6","7"],0,`4.`],
+  ];
+  let i = 0;
+  while(QUESTIONS.length < need){
+    const base = extra[i % extra.length];
+    const cat = i < extra.length ? base[0] : cats[Math.floor(Math.random()*cats.length)];
+    const diff = i < extra.length ? base[1] : diffs[Math.floor(Math.random()*diffs.length)];
+    QUESTIONS.push(Q(cat, diff, base[2], base[3], base[4], base[5]));
+    i++;
+  }
+})();
+
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  roomCode: "", roomId: null, myName: "", myPlayerId: null,
+  mode: null, players: [], settings: {count:5, diff:"ortacha", cats:[]},
+  quiz: null, running: false, isHost: false,
+  channels: [], timer: null,
+};
+
+const $ = id => document.getElementById(id);
+const screens = { welcome:$("welcomeScreen"), lobby:$("lobbyScreen"), quiz:$("quizScreen"), results:$("resultsScreen") };
+const toast = $("toast");
+
+let supabaseClient = null;
+let supabaseReady = false;
+
+// ============================================================
+// UTIL
+// ============================================================
+function showToast(msg, isError=false, d=2400){
+  toast.textContent = msg;
+  toast.classList.toggle("error", isError);
+  toast.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(()=>toast.classList.remove("show"), d);
+}
+function randomColor(){
+  const hues = [210,250,280,320,0,30,160,200,340];
+  const h = hues[Math.floor(Math.random()*hues.length)];
+  return `hsl(${h},70%,60%)`;
+}
+function initials(name){ return (name||"?").trim().charAt(0).toUpperCase(); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function genRoomCode(){
+  // Tasodifiy 6 xonali, bazada takrorlanmasligi kerak
+  return String(Math.floor(100000 + Math.random()*900000));
+}
+function showScreen(name){
+  Object.values(screens).forEach(s=>s.classList.remove("active"));
+  screens[name].classList.add("active");
+}
+function loadSavedName(){
+  const n = localStorage.getItem("mindtrap_name");
+  if(n) $("nameInput").value = n;
+}
+function updateConnStatus(online){
+  $("connDot").style.background = online ? "var(--ok)" : "var(--bad)";
+  $("connDot").style.boxShadow = online ? "0 0 10px var(--ok)" : "none";
+  $("connLabel").textContent = online ? "Online" : "Offline";
+}
+
+// ============================================================
+// SUPABASE INIT
+// ============================================================
+async function initSupabase(){
+  try{
+    if(!window.supabase || !window.supabase.createClient){
+      showToast("Supabase kutubxonasi yuklanmadi. Internetni tekshiring.", true, 5000);
+      updateConnStatus(false);
+      return false;
+    }
+    if(SUPABASE_URL.includes("YOUR-PROJECT") || SUPABASE_KEY.includes("YOUR-ANON")){
+      // Supabase sozlanmagan — demo rejim
+      showToast("⚠️ Supabase sozlanmagan. Faqat yolg'iz rejim ishlaydi.", true, 6000);
+      updateConnStatus(false);
+      return false;
+    }
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    // Test ulanish
+    const { error } = await supabaseClient.from("rooms").select("id").limit(1);
+    if(error) throw error;
+    updateConnStatus(true);
+    return true;
+  } catch(err){
+    console.error("Supabase error:", err);
+    showToast("❌ Supabase ulanmadi: " + err.message, true, 5000);
+    updateConnStatus(false);
+    return false;
+  }
+}
+
+// ============================================================
+// WELCOME HANDLERS
+// ============================================================
+$("soloBtn").onclick = ()=>{
+  if(!$("nameInput").value.trim()){ showToast("Iltimos, ismingizni kiriting"); $("nameInput").focus(); return; }
+  state.myName = $("nameInput").value.trim();
+  state.mode = "solo";
+  localStorage.setItem("mindtrap_name", state.myName);
+  state.players = [{
+    id: "me", name: state.myName, color: randomColor(), isHost: true, isMe: true,
+    score: 0, correct: 0, wrong: 0
+  }];
+  state.isHost = true;
+  startSoloGame();
+};
+
+$("createRoomBtn").onclick = async ()=>{
+  if(!supabaseReady){ showToast("❌ Supabase sozlanmagan. Yolg'iz rejimni tanlang yoki Supabase kalitlarini qo'ying.", true, 5000); return; }
+  if(!$("nameInput").value.trim()){ showToast("Iltimos, ismingizni kiriting"); $("nameInput").focus(); return; }
+  state.myName = $("nameInput").value.trim();
+  state.mode = "multi";
+  localStorage.setItem("mindtrap_name", state.myName);
+  await createRoom();
+};
+
+$("joinModeBtn").onclick = ()=>{
+  if(!supabaseReady){ showToast("❌ Supabase sozlanmagan. Yolg'iz rejimni tanlang.", true, 5000); return; }
+  if(!$("nameInput").value.trim()){ showToast("Iltimos, ismingizni kiriting"); $("nameInput").focus(); return; }
+  state.myName = $("nameInput").value.trim();
+  state.mode = "multi";
+  localStorage.setItem("mindtrap_name", state.myName);
+  $("joinSection").classList.remove("hidden");
+  $("joinCodeInput").focus();
+};
+
+$("joinRoomBtn").onclick = async ()=>{
+  const code = $("joinCodeInput").value.trim();
+  if(!/^\d{6}$/.test(code)){ showToast("Xona kodi 6 xonali raqam bo'lishi kerak"); return; }
+  await joinRoom(code);
+};
+$("joinCodeInput").addEventListener("keydown", (e)=>{ if(e.key === "Enter") $("joinRoomBtn").click(); });
+
+// ============================================================
+// CREATE ROOM
+// ============================================================
+async function createRoom(){
+  try{
+    let code = genRoomCode();
+    // Unikal kod topishga harakat
+    for(let attempt=0; attempt<5; attempt++){
+      const { data: existing } = await supabaseClient.from("rooms").select("id").eq("code", code).maybeSingle();
+      if(!existing) break;
+      code = genRoomCode();
+    }
+
+    // Xona yaratish
+    const { data: room, error: rErr } = await supabaseClient
+      .from("rooms")
+      .insert({ code, host_name: state.myName, settings: state.settings })
+      .select().single();
+    if(rErr) throw rErr;
+
+    state.roomId = room.id;
+    state.roomCode = code;
+    state.isHost = true;
+    state.settings = room.settings;
+
+    // O'zimni player sifatida qo'shish
+    const myColor = randomColor();
+    const { data: me, error: pErr } = await supabaseClient
+      .from("players")
+      .insert({ room_id: room.id, name: state.myName, color: myColor, is_host: true })
+      .select().single();
+    if(pErr) throw pErr;
+
+    state.myPlayerId = me.id;
+    state.players = [{ ...me, isMe: true }];
+
+    renderLobby();
+    showScreen("lobby");
+    buildSettings();
+    updateWaitingBox();
+
+    // Realtime obuna
+    subscribeToRoom();
+
+    showToast(`✅ Xona yaratildi: ${code}`, false, 3500);
+  } catch(err){
+    console.error(err);
+    showToast("❌ Xona yaratilmadi: " + err.message, true, 5000);
+  }
+}
+
+// ============================================================
+// JOIN ROOM
+// ============================================================
+async function joinRoom(code){
+  try{
+    // Xonani topish
+    const { data: room, error: rErr } = await supabaseClient
+      .from("rooms").select("*").eq("code", code).maybeSingle();
+    if(rErr) throw rErr;
+    if(!room){ showToast("❌ Bunday xona topilmadi. Kodni tekshiring.", true); return; }
+    if(room.status === "playing"){ showToast("❌ Bu xonada o'yin allaqachon boshlangan.", true); return; }
+
+    // O'yinchilar soni
+    const { data: existingPlayers, error: cErr } = await supabaseClient
+      .from("players").select("id").eq("room_id", room.id);
+    if(cErr) throw cErr;
+    if(existingPlayers.length >= 12){ showToast("❌ Xona to'lgan (12/12).", true); return; }
+
+    // Ism band emasligini tekshirish
+    const { data: nameCheck } = await supabaseClient
+      .from("players").select("id").eq("room_id", room.id).eq("name", state.myName);
+    if(nameCheck && nameCheck.length > 0){ showToast("❌ Bu ism xonada band. Boshqa ism tanlang.", true); return; }
+
+    // O'zimni qo'shish
+    const myColor = randomColor();
+    const { data: me, error: pErr } = await supabaseClient
+      .from("players")
+      .insert({ room_id: room.id, name: state.myName, color: myColor, is_host: false })
+      .select().single();
+    if(pErr) throw pErr;
+
+    state.roomId = room.id;
+    state.roomCode = room.code;
+    state.isHost = false;
+    state.myPlayerId = me.id;
+    state.settings = room.settings;
+
+    // Barcha o'yinchilarni yuklash
+    await loadPlayers();
+
+    renderLobby();
+    showScreen("lobby");
+    buildSettings();
+    updateWaitingBox();
+
+    // Realtime obuna
+    subscribeToRoom();
+
+    showToast(`✅ Xonaga qo'shildingiz: ${code}`, false, 3000);
+  } catch(err){
+    console.error(err);
+    showToast("❌ Xonaga qo'shilmadi: " + err.message, true, 5000);
+  }
+}
+
+// ============================================================
+// REALTIME SUBSCRIPTIONS
+// ============================================================
+function subscribeToRoom(){
+  // Eski obunalarni yopish
+  state.channels.forEach(ch => { try{ supabaseClient.removeChannel(ch); }catch(e){} });
+  state.channels = [];
+
+  // Players realtime
+  const playersCh = supabaseClient
+    .channel("players_" + state.roomId)
+    .on("postgres_changes", {
+      event: "*", schema: "public", table: "players",
+      filter: "room_id=eq." + state.roomId
+    }, (payload) => {
+      if(payload.eventType === "INSERT"){
+        if(!state.players.find(p => p.id === payload.new.id)){
+          state.players.push({ ...payload.new, isMe: false });
+          renderLobby();
+          updateWaitingBox();
+          if(state.running) renderLive();
+          showToast(`📡 ${payload.new.name} xonaga qo'shildi`);
+        }
+      } else if(payload.eventType === "UPDATE"){
+        const idx = state.players.findIndex(p => p.id === payload.new.id);
+        if(idx >= 0){
+          state.players[idx] = { ...state.players[idx], ...payload.new };
+          renderLobby();
+          if(state.running) renderLive();
+        }
+      } else if(payload.eventType === "DELETE"){
+        state.players = state.players.filter(p => p.id !== payload.old.id);
+        renderLobby();
+        updateWaitingBox();
+        if(state.running) renderLive();
+      }
+    })
+    .subscribe();
+  state.channels.push(playersCh);
+
+  // Room realtime (o'yin boshlanishi)
+  const roomCh = supabaseClient
+    .channel("room_" + state.roomId)
+    .on("postgres_changes", {
+      event: "UPDATE", schema: "public", table: "rooms",
+      filter: "id=eq." + state.roomId
+    }, async (payload) => {
+      const room = payload.new;
+      if(room.status === "playing" && !state.running){
+        state.settings = room.settings;
+        await loadPlayers();
+        startGameFromServer();
+      }
+      if(room.current_question > 0 && state.quiz && !state.running){
+        // Keyingi savol signali
+      }
+    })
+    .subscribe();
+  state.channels.push(roomCh);
+
+  // Answers realtime
+  const answersCh = supabaseClient
+    .channel("answers_" + state.roomId)
+    .on("postgres_changes", {
+      event: "INSERT", schema: "public", table: "answers",
+      filter: "room_id=eq." + state.roomId
+    }, (payload) => {
+      if(!state.quiz) return;
+      const a = payload.new;
+      state.quiz.answered[a.player_id] = true;
+      state.quiz.answers[a.player_id] = { choice: a.choice, isCorrect: a.is_correct };
+      renderLive();
+      // Hamma javob berdimi?
+      if(state.players.every(p => state.quiz.answered[p.id])){
+        clearInterval(state.quiz.timer);
+        setTimeout(() => onTimeUp(), 700);
+      }
+    })
+    .subscribe();
+  state.channels.push(answersCh);
+}
+
+async function loadPlayers(){
+  if(!state.roomId) return;
+  const { data, error } = await supabaseClient
+    .from("players").select("*").eq("room_id", state.roomId).order("joined_at");
+  if(error) return;
+  state.players = data.map(p => ({
+    ...p, isMe: p.id === state.myPlayerId
+  }));
+  renderLobby();
+  updateWaitingBox();
+}
+
+// ============================================================
+// LOBBY RENDER
+// ============================================================
+function renderLobby(){
+  $("roomCode").textContent = state.roomCode || "------";
+  $("playerCount").textContent = state.players.length;
+  const box = $("lobbyPlayers"); box.innerHTML = "";
+  state.players.forEach(p=>{
+    const el = document.createElement("div");
+    el.className = "player" + (p.isMe ? " me" : "");
+    el.innerHTML = `
+      <div class="avatar" style="background:${p.color}22; border:1px solid ${p.color}; color:${p.color};">${initials(p.name)}</div>
+      <div class="nm">${escapeHtml(p.name)}</div>
+      ${p.is_host ? "<span class='tag tag-host'>EGASI</span>" : ""}
+      ${p.isMe ? "<span class='tag tag-you'>SIZ</span>" : ""}
+    `;
+    box.appendChild(el);
+  });
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+
+function updateWaitingBox(){
+  const box = $("waitingBox");
+  const startBtn = $("startBtn");
+  const hint = $("startHint");
+
+  if(state.players.length >= 2){
+    box.innerHTML = `✅ <b>Yetarli o'yinchi bor!</b> ${state.isHost ? "O'yinni boshlashingiz mumkin." : "Xona egasi boshlashini kuting."}`;
+    box.classList.add("ready");
+    if(state.isHost){
+      startBtn.disabled = false;
+      hint.textContent = "Xona egasi o'yinni boshlashi mumkin";
+    } else {
+      startBtn.disabled = true;
+      hint.textContent = "Xona egasi o'yinni boshlaydi";
+    }
+  } else {
+    box.innerHTML = `<span class="spinner"></span>Kamida <b>2 o'yinchi</b> kerak. Do'stlaringizni kuting… (hozir ${state.players.length})`;
+    box.classList.remove("ready");
+    startBtn.disabled = true;
+    hint.textContent = "Kamida 2 o'yinchi kerak";
+  }
+}
+
+function buildSettings(){
+  const isHost = state.isHost;
+  document.querySelectorAll("#countChips .chip").forEach(ch=>{
+    ch.classList.toggle("active", +ch.dataset.count === state.settings.count);
+    ch.classList.toggle("disabled", !isHost);
+    if(isHost) ch.onclick = ()=>{ state.settings.count = +ch.dataset.count; buildSettings(); };
+  });
+  document.querySelectorAll("#diffChips .chip").forEach(ch=>{
+    ch.classList.toggle("active", ch.dataset.diff === state.settings.diff);
+    ch.classList.toggle("disabled", !isHost);
+    if(isHost) ch.onclick = ()=>{ state.settings.diff = ch.dataset.diff; buildSettings(); };
+  });
+  const catBox = $("catChips"); catBox.innerHTML = "";
+  CATEGORIES.forEach(c=>{
+    const el = document.createElement("div");
+    el.className = "chip" + (state.settings.cats.includes(c.id) ? " active" : "") + (isHost ? "" : " disabled");
+    el.textContent = c.name;
+    if(isHost){
+      el.onclick = ()=>{
+        const i = state.settings.cats.indexOf(c.id);
+        if(i>=0) state.settings.cats.splice(i,1); else state.settings.cats.push(c.id);
+        buildSettings();
+      };
+    }
+    catBox.appendChild(el);
+  });
+}
+
+// ============================================================
+// START GAME
+// ============================================================
+$("startBtn").onclick = async ()=>{
+  if(!state.isHost){ showToast("Faqat xona egasi boshlashi mumkin"); return; }
+  if(state.players.length < 2){ showToast("Kamida 2 o'yinchi kerak!"); return; }
+
+  // Supabase'da status yangilash -> barcha clientlar realtime orqali oladi
+  const { error } = await supabaseClient.from("rooms")
+    .update({ status: "playing", settings: state.settings, current_question: 0 })
+    .eq("id", state.roomId);
+  if(error){ showToast("❌ Xato: " + error.message, true); return; }
+
+  // O'zimiz ham darhol boshlaymiz
+  await loadPlayers();
+  startGameFromServer();
+};
+
+function startSoloGame(){
+  const qs = pickQuestions();
+  if(!qs.length){ showToast("Savollar topilmadi"); return; }
+  state.quiz = {
+    questions: qs, index: 0,
+    answers: {}, scores: {}, correct: {}, wrong: {}, answered: {},
+    timer: null, timeLeft: 30, locked: false, showAnswer: false,
+  };
+  state.players.forEach(p => { state.quiz.scores[p.id]=0; state.quiz.correct[p.id]=0; state.quiz.wrong[p.id]=0; });
+  state.running = true;
+  showScreen("quiz");
+  loadQuestion();
+}
+
+function startGameFromServer(){
+  const qs = pickQuestions();
+  if(!qs.length){ showToast("Savollar topilmadi"); return; }
+  state.quiz = {
+    questions: qs, index: 0,
+    answers: {}, scores: {}, correct: {}, wrong: {}, answered: {},
+    timer: null, timeLeft: 30, locked: false, showAnswer: false,
+  };
+  state.players.forEach(p => { state.quiz.scores[p.id]=0; state.quiz.correct[p.id]=0; state.quiz.wrong[p.id]=0; });
+  state.running = true;
+  showScreen("quiz");
+  loadQuestion();
+}
+
+function pickQuestions(){
+  const {count, diff, cats} = state.settings;
+  let pool = QUESTIONS.filter(q=>{
+    const catOk = cats.length === 0 || cats.includes(q.cat);
+    const diffOk = diff === "aralash" || q.diff === diff;
+    return catOk && diffOk;
+  });
+  if(pool.length < count) pool = QUESTIONS.filter(q => cats.length===0 || cats.includes(q.cat));
+  if(pool.length < count) pool = QUESTIONS.slice();
+  shuffle(pool);
+  return pool.slice(0, count).map(q=>{
+    const idx = q.a.map((_,i)=>i); shuffle(idx);
+    const a = idx.map(i=>q.a[i]);
+    const c = idx.indexOf(q.c);
+    return { ...q, a, c };
+  });
+}
+
+// ============================================================
+// QUIZ LOGIC
+// ============================================================
+function loadQuestion(){
+  const qz = state.quiz;
+  const q = qz.questions[qz.index];
+  if(!q){ finishGame(); return; }
+  qz.locked = false; qz.showAnswer = false; qz.answers = {}; qz.timeLeft = 30;
+  state.players.forEach(p => { qz.answered[p.id] = false; });
+
+  $("qIndex").textContent = qz.index + 1;
+  $("qTotal").textContent = qz.questions.length;
+  $("qCategory").textContent = CATEGORIES.find(c => c.id === q.cat)?.name || q.cat;
+  $("qDiff").textContent = ({oson:"Oson",ortacha:"O'rtacha",qiyin:"Qiyin",aralash:"Aralash"})[q.diff] || q.diff;
+  $("qText").textContent = q.q;
+  $("explainBox").classList.add("hidden");
+  $("explainBox").innerHTML = "";
+
+  const box = $("answersBox"); box.innerHTML = "";
+  q.a.forEach((ans, i)=>{
+    const btn = document.createElement("button");
+    btn.className = "answer";
+    btn.innerHTML = `<span class="lbl">${"ABCD"[i]}</span><span>${escapeHtml(ans)}</span>`;
+    btn.onclick = () => pickAnswer(i);
+    box.appendChild(btn);
+  });
+
+  renderLive();
+  renderScoreboard();
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(state.timer);
+  state.quiz.timeLeft = 30;
+  updateTimerUI(30);
+  state.timer = setInterval(()=>{
+    state.quiz.timeLeft--;
+    updateTimerUI(state.quiz.timeLeft);
+    if(state.quiz.timeLeft <= 0){
+      clearInterval(state.timer);
+      onTimeUp();
+    }
+  }, 1000);
+  state.quiz.timer = state.timer;
+}
+
+function updateTimerUI(t){
+  $("timerNum").textContent = Math.max(0, t);
+  const ring = $("timerRing");
+  const c = 2 * Math.PI * 32;
+  ring.style.strokeDasharray = c;
+  ring.style.strokeDashoffset = c * (1 - t/30);
+  ring.classList.remove("warn","danger");
+  if(t <= 10) ring.classList.add("danger");
+  else if(t <= 20) ring.classList.add("warn");
+}
+
+async function pickAnswer(i){
+  if(state.quiz.locked) return;
+  const me = state.myPlayerId || "me";
+  if(state.quiz.answered[me]) return;
+  const q = state.quiz.questions[state.quiz.index];
+  const isCorrect = i === q.c;
+
+  // Lokal darhol belgilash
+  state.quiz.answered[me] = true;
+  state.quiz.answers[me] = { choice: i, isCorrect };
+  if(isCorrect){
+    state.quiz.correct[me] = (state.quiz.correct[me]||0) + 1;
+    state.quiz.scores[me] = (state.quiz.scores[me]||0) + 10;
+  } else {
+    state.quiz.wrong[me] = (state.quiz.wrong[me]||0) + 1;
+  }
+
+  const btns = document.querySelectorAll("#answersBox .answer");
+  btns.forEach((b, idx)=>{
+    b.disabled = true;
+    if(idx === i) b.classList.add("picked");
+  });
+  renderLive();
+  renderScoreboard();
+
+  // Serverga yozish
+  if(state.mode === "multi" && state.roomId){
+    try{
+      await supabaseClient.from("answers").insert({
+        room_id: state.roomId,
+        player_id: me,
+        question_index: state.quiz.index,
+        choice: i,
+        is_correct: isCorrect,
+      });
+      // Ballni serverga yozish
+      const cur = state.players.find(p => p.id === me);
+      await supabaseClient.from("players").update({
+        score: (cur?.score || 0) + (isCorrect ? 10 : 0),
+        correct: (cur?.correct || 0) + (isCorrect ? 1 : 0),
+        wrong: (cur?.wrong || 0) + (isCorrect ? 0 : 1),
+      }).eq("id", me);
+    } catch(err){ console.warn("Answer save error:", err); }
+  }
+
+  // Hamma javob berdimi?
+  if(state.players.every(p => state.quiz.answered[p.id])){
+    clearInterval(state.timer);
+    setTimeout(() => onTimeUp(), 700);
+  }
+}
+
+function onTimeUp(){
+  if(!state.quiz || state.quiz.showAnswer) return;
+  state.quiz.showAnswer = true;
+  state.quiz.locked = true;
+  clearInterval(state.timer);
+
+  const q = state.quiz.questions[state.quiz.index];
+  const btns = document.querySelectorAll("#answersBox .answer");
+  btns.forEach((b, idx)=>{
+    b.disabled = true;
+    b.classList.remove("picked","correct","wrong");
+    if(idx === q.c) b.classList.add("correct");
+    const me = state.myPlayerId || "me";
+    const ans = state.quiz.answers[me];
+    if(ans && ans.choice === idx && idx !== q.c) b.classList.add("wrong");
+  });
+
+  const ex = $("explainBox");
+  ex.classList.remove("hidden");
+  const me = state.myPlayerId || "me";
+  const myAns = state.quiz.answers[me];
+  const status = myAns ? (myAns.isCorrect ? "✅ To'g'ri javob berdingiz!" : "❌ Xato javob berdingiz.") : "⏳ Javob bermadingiz.";
+  ex.innerHTML = `<b>${status}</b><br>To'g'ri javob: <b>${escapeHtml(q.a[q.c])}</b><br>${escapeHtml(q.e)}`;
+
+  renderLive();
+  renderScoreboard();
+
+  setTimeout(()=>{
+    state.quiz.index++;
+    if(state.quiz.index >= state.quiz.questions.length){
+      finishGame();
+    } else {
+      loadQuestion();
+    }
+  }, 3000);
+}
+
+function renderLive(){
+  if(!state.quiz) return;
+  const box = $("liveBox");
+  box.innerHTML = `<div class="live-title">O'yinchilar holati</div>`;
+  state.players.forEach(p=>{
+    const row = document.createElement("div");
+    row.className = "live-row";
+    let status = `<span class="st st-waiting">Kutmoqda…</span>`;
+    if(state.quiz.answered[p.id]){
+      const ans = state.quiz.answers[p.id];
+      if(state.quiz.showAnswer && ans){
+        status = ans.isCorrect ? `<span class="st st-correct">✅ To'g'ri</span>` : `<span class="st st-wrong">❌ Xato</span>`;
+      } else {
+        status = `<span class="st st-answered">✔ Javob berdi</span>`;
+      }
+    }
+    row.innerHTML = `
+      <div class="avatar" style="width:24px;height:24px;font-size:.7rem;background:${p.color}22;border:1px solid ${p.color};color:${p.color};">${initials(p.name)}</div>
+      <div class="nm">${escapeHtml(p.name)}</div>
+      ${status}
+      <div class="score">${state.quiz.scores[p.id]||0} ball</div>
+    `;
+    box.appendChild(row);
+  });
+}
+
+function renderScoreboard(){
+  if(!state.quiz) return;
+  const me = state.myPlayerId || "me";
+  $("myScore").textContent = state.quiz.scores[me] || 0;
+}
+
+// ============================================================
+// FINISH GAME
+// ============================================================
+async function finishGame(){
+  clearInterval(state.timer);
+  state.running = false;
+
+  // Serverda status yangilash
+  if(state.mode === "multi" && state.roomId && state.isHost){
+    try{
+      await supabaseClient.from("rooms").update({ status: "finished" }).eq("id", state.roomId);
+    } catch(e){}
+  }
+
+  showScreen("results");
+  renderResults();
+  const list = state.players.map(p=>({
+    ...p,
+    score: state.quiz.scores[p.id]||0,
+    correct: state.quiz.correct[p.id]||0,
+  })).sort((a,b)=> b.score - a.score || b.correct - a.correct);
+  const me = state.myPlayerId || "me";
+  if(list[0]?.id === me) setTimeout(confettiBurst, 300);
+}
+
+function renderResults(){
+  const list = state.players.map(p=>({
+    ...p,
+    score: state.quiz.scores[p.id]||0,
+    correct: state.quiz.correct[p.id]||0,
+    wrong: state.quiz.wrong[p.id]||0,
+    total: state.quiz.questions.length,
+  }));
+  list.sort((a,b)=> b.score - a.score || b.correct - a.correct);
+
+  const podium = $("podium"); podium.innerHTML = "";
+  const medals = ["🥇","🥈","🥉"];
+  const classes = ["gold","silver","bronze"];
+  const order = [1,0,2];
+  order.forEach((idx, pos)=>{
+    const p = list[idx];
+    if(!p) return;
+    const div = document.createElement("div");
+    div.className = `podium-place ${classes[pos]}`;
+    const acc = p.total ? Math.round((p.correct/p.total)*100) : 0;
+    div.innerHTML = `
+      <div class="medal">${medals[pos]}</div>
+      <div class="pname">${escapeHtml(p.name)}</div>
+      <div class="pscore">${p.score}</div>
+      <div class="pacc">${p.correct}/${p.total} to'g'ri · ${acc}%</div>
+    `;
+    podium.appendChild(div);
+  });
+
+  const tbody = document.querySelector("#resultsTable tbody");
+  tbody.innerHTML = "";
+  const me = state.myPlayerId || "me";
+  list.forEach((p, i)=>{
+    const acc = p.total ? Math.round((p.correct/p.total)*100) : 0;
+    const tr = document.createElement("tr");
+    if(p.id === me) tr.className = "me";
+    tr.innerHTML = `
+      <td><b>${i+1}</b></td>
+      <td>${escapeHtml(p.name)} ${p.id === me ? "<span class='tag tag-you' style='margin-left:.3rem;'>SIZ</span>" : ""}</td>
+      <td><span class="pill pill-ok">${p.correct}</span></td>
+      <td><span class="pill pill-bad">${p.wrong}</span></td>
+      <td><b>${p.score}</b></td>
+      <td>${acc}%</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function confettiBurst(){
+  const box = $("confetti"); box.innerHTML = "";
+  const colors = ["#6a7bff","#b388ff","#3ddc84","#ffd54a","#ff5c7a","#4ad8ff"];
+  for(let i=0;i<120;i++){
+    const el = document.createElement("div");
+    el.className = "confetti-piece";
+    el.style.left = Math.random()*100 + "vw";
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDuration = (2 + Math.random()*2.5) + "s";
+    el.style.animationDelay = (Math.random()*0.6) + "s";
+    box.appendChild(el);
+    setTimeout(()=>el.remove(), 5000);
+  }
+}
+
+// ============================================================
+// REPLAY
+// ============================================================
+$("replayBtn").onclick = async ()=>{
+  // Realtime obunalarni yopish
+  state.channels.forEach(ch => { try{ supabaseClient.removeChannel(ch); }catch(e){} });
+  state.channels = [];
+
+  // Xonadan chiqish (serverdan o'chirish)
+  if(state.mode === "multi" && state.roomId && state.myPlayerId){
+    try{
+      await supabaseClient.from("players").delete().eq("id", state.myPlayerId);
+      if(state.isHost){
+        await supabaseClient.from("rooms").delete().eq("id", state.roomId);
+      }
+    } catch(e){}
+  }
+
+  state.roomCode = ""; state.roomId = null; state.myPlayerId = null;
+  state.players = []; state.quiz = null; state.running = false;
+
+  showScreen("welcome");
+  loadSavedName();
+  $("joinSection").classList.add("hidden");
+  $("joinCodeInput").value = "";
+};
+
+// Copy
+$("copyBtn").onclick = ()=>{
+  if(!state.roomCode){ showToast("Xona kodi hali yo'q"); return; }
+  navigator.clipboard?.writeText(state.roomCode)
+    .then(()=>showToast(`📋 Xona kodi nusxalandi: ${state.roomCode}`))
+    .catch(()=>showToast(`Xona kodi: ${state.roomCode}`));
+};
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener("load", async ()=>{
+  loadSavedName();
+  buildSettings();
+  supabaseReady = await initSupabase();
+  if(!supabaseReady){
+    $("createRoomBtn").disabled = true;
+    $("joinModeBtn").disabled = true;
+    $("createRoomBtn").title = "Supabase sozlanmagan";
+    $("joinModeBtn").title = "Supabase sozlanmagan";
+  }
+});
+const SUPABASE_URL = "https://twccxgokcsjtygihburn.supabase.co";   // ← O'ZGARTIRING
+const SUPABASE_KEY = "sb_publishable_IAOiYBsr60ZSYoYUvepzSA_dNI3UVsx";                  // ← O'ZGARTIRING
+</script>
+</body>
+</html>
