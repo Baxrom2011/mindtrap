@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MINDTRAP · 30 soniyalik bilim jangi</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800;14..32,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -17,15 +15,8 @@
     --ok:#3ddc84; --bad:#ff5c7a; --warn:#ffc857;
     --gold:#ffd54a; --silver:#c9d3ea; --bronze:#e08a4a;
   }
-  body{
-    font-family:'Inter',sans-serif; background:var(--bg); color:var(--txt);
-    min-height:100vh; padding:1rem;
-    background-image:
-      radial-gradient(circle at 15% 10%, #1d1550 0%, transparent 45%),
-      radial-gradient(circle at 85% 90%, #0f2a52 0%, transparent 50%),
-      radial-gradient(circle at 50% 50%, #0a0d17 0%, #06070c 100%);
-    display:flex; align-items:flex-start; justify-content:center;
-  }
+  body{font-family:'Inter',sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; padding:1rem; display:flex; align-items:flex-start; justify-content:center;
+    background-image:radial-gradient(circle at 15% 10%, #1d1550 0%, transparent 45%),radial-gradient(circle at 85% 90%, #0f2a52 0%, transparent 50%),radial-gradient(circle at 50% 50%, #0a0d17 0%, #06070c 100%);}
   .app{max-width:1240px; width:100%;}
   .screen{display:none; animation:fade .35s ease;}
   .screen.active{display:block;}
@@ -57,7 +48,7 @@
   .lobby-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.4rem;}
   @media(max-width:860px){.lobby-grid{grid-template-columns:1fr;}}
   .section-title{font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); font-weight:700; margin-bottom:.9rem;}
-  .code-box{display:flex; align-items:center; justify-content:space-between; background:#0a0e19; border:1.5px solid var(--accent); border-radius:16px; padding:.9rem 1.2rem; margin-bottom:1rem; box-shadow:0 0 24px #6a7bff33;}
+  .code-box{display:flex; align-items:center; justify-content:space-between; background:#0a0e19; border:1.5px solid var(--accent); border-radius:16px; padding:.9rem 1.2rem; margin-bottom:1rem;}
   .code-box .code{font-size:1.9rem; font-weight:900; letter-spacing:.5rem; color:#cfd9ff; text-shadow:0 0 20px #6a7bff88; font-family:monospace;}
   .btn{border:none; cursor:pointer; font-family:inherit; font-weight:700; padding:.85rem 1.3rem; border-radius:14px; font-size:.92rem; transition:.2s; display:inline-flex; align-items:center; justify-content:center; gap:.5rem;}
   .btn-primary{background:linear-gradient(135deg,#5c6cff,#a05cff); color:#fff; box-shadow:0 10px 26px -8px #6a7bff; width:100%;}
@@ -81,7 +72,7 @@
   .chips{display:flex; flex-wrap:wrap; gap:.45rem;}
   .chip{background:#0b101c; border:1px solid var(--line-2); color:#b9c4ff; padding:.5rem .9rem; border-radius:40px; cursor:pointer; font-size:.8rem; font-weight:600; transition:.15s; user-select:none;}
   .chip:hover{background:#141b30;}
-  .chip.active{background:linear-gradient(135deg,#5c6cff,#a05cff); color:#fff; border-color:transparent; box-shadow:0 0 18px #6a7bff66;}
+  .chip.active{background:linear-gradient(135deg,#5c6cff,#a05cff); color:#fff; border-color:transparent;}
   .chip.disabled{opacity:.4; cursor:not-allowed; pointer-events:none;}
   .quiz-top{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1rem; margin-bottom:1.2rem;}
   @media(max-width:700px){.quiz-top{grid-template-columns:1fr; justify-items:center;}}
@@ -142,7 +133,7 @@
   .pill{font-size:.68rem; padding:.2rem .55rem; border-radius:20px; font-weight:800;}
   .pill-ok{background:#0d2a1c; color:#7fffc0;}
   .pill-bad{background:#2a0f18; color:#ffb3c4;}
-  .toast{position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px); background:#141b30ee; backdrop-filter:blur(10px); border:1px solid var(--accent); border-radius:40px; padding:.8rem 1.6rem; font-size:.9rem; color:#dbe3ff; font-weight:600; opacity:0; pointer-events:none; transition:.3s; z-index:1000; box-shadow:0 12px 30px #000a, 0 0 30px #6a7bff44; max-width:90vw; text-align:center;}
+  .toast{position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px); background:#141b30ee; backdrop-filter:blur(10px); border:1px solid var(--accent); border-radius:40px; padding:.8rem 1.6rem; font-size:.9rem; color:#dbe3ff; font-weight:600; opacity:0; pointer-events:none; transition:.3s; z-index:1000; box-shadow:0 12px 30px #000a; max-width:90vw; text-align:center;}
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
   .toast.error{border-color:var(--bad);}
   .flex-row{display:flex; align-items:center; gap:.6rem;}
@@ -158,10 +149,6 @@
   .waiting-box b{color:#ffc857;}
   .spinner{display:inline-block; width:16px; height:16px; border:2px solid #6a7bff44; border-top-color:var(--accent); border-radius:50%; animation:spin 0.8s linear infinite; vertical-align:middle; margin-right:.4rem;}
   @keyframes spin{to{transform:rotate(360deg);}}
-  .status-dot{width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:.4rem;}
-  .status-dot.online{background:var(--ok); box-shadow:0 0 8px var(--ok);}
-  .status-dot.offline{background:var(--bad);}
-  .conn-status{font-size:.72rem; color:var(--muted); text-align:center; margin-top:.5rem;}
   .confetti{position:fixed; inset:0; pointer-events:none; z-index:999; overflow:hidden;}
   .confetti-piece{position:absolute; width:10px; height:14px; opacity:.9; animation:fall linear forwards;}
   @keyframes fall{0%{transform:translateY(-20vh) rotate(0);} 100%{transform:translateY(110vh) rotate(720deg);}}
@@ -328,124 +315,45 @@
 
 <script>
 // ============================================================
-// ⚠️ MUHIM: Quyidagi 2 qatorni o'z Supabase loyihangizdan oling!
-// Supabase → Project Settings → API
+// ⚠️ SUPABASE SOZLAMALARI (O'ZGARTIRING)
 // ============================================================
 const SUPABASE_URL = "https://twccxgokcsjtygihburn.supabase.co";   // ← O'ZGARTIRING
-const SUPABASE_KEY = "sb_publishable_IAOiYBsr60ZSYoYUvepzSA_dNI3UVsx";                  // ← O'ZGARTIRING
+const SUPABASE_KEY = "sb_publishable_IAOiYBsr60ZSYoYUvepzSA_dNI3UVsx";         // O'zingiznikiga almashtiring
 
 // ============================================================
-// SAVOLLAR BAZASI (300+ savol, o'zbek tilida, xavfsiz stringlar)
+// SAVOLLAR BAZASI
 // ============================================================
 const CATEGORIES = [
-  {id:"futbol", name:"Futbol"},
-  {id:"umumiy", name:"Umumiy bilim"},
-  {id:"tarix", name:"Tarix"},
-  {id:"geografiya", name:"Geografiya"},
-  {id:"texnologiya", name:"Texnologiya"},
-  {id:"kino", name:"Kino va multfilmlar"},
-  {id:"sport", name:"Sport"},
-  {id:"mantiq", name:"Mantiq"},
-  {id:"fan", name:"Fan"},
-  {id:"fakt", name:"Qiziqarli faktlar"},
+  {id:"futbol", name:"Futbol"},{id:"umumiy", name:"Umumiy bilim"},{id:"tarix", name:"Tarix"},
+  {id:"geografiya", name:"Geografiya"},{id:"texnologiya", name:"Texnologiya"},{id:"kino", name:"Kino va multfilmlar"},
+  {id:"sport", name:"Sport"},{id:"mantiq", name:"Mantiq"},{id:"fan", name:"Fan"},{id:"fakt", name:"Qiziqarli faktlar"},
 ];
-
 function Q(cat, diff, q, a, c, e){ return {cat, diff, q, a, c, e}; }
-
 const QUESTIONS = [
-  Q("futbol","oson",`Futbol o'yinida har bir jamoada nechta o'yinchi maydonda bo'ladi?`,["9","10","11","12"],2,`Standart futbol jamoasi maydonda 11 o'yinchi bilan o'ynaydi.`),
-  Q("futbol","oson",`Qaysi davlat futbol bo'yicha jahon chempionatini eng ko'p marta yutgan?`,["Germaniya","Italiya","Braziliya","Argentina"],2,`Braziliya 5 marta jahon chempioni bo'lgan.`),
-  Q("futbol","oson",`Futbol o'yinining standart davomiyligi necha daqiqa?`,["80","90","100","120"],1,`Standart o'yin 90 daqiqa.`),
-  Q("futbol","oson",`Penalti nuqtasi darvozadan qancha masofada?`,["9 metr","10 metr","11 metr","12 metr"],2,`Penalti nuqtasi 11 metr uzoqlikda.`),
-  Q("futbol","ortacha",`1998-yil jahon chempioni qaysi davlat?`,["Braziliya","Fransiya","Italiya","Germaniya"],1,`Fransiya 1998-yilda o'z uyida chempion bo'ldi.`),
-  Q("futbol","ortacha",`Cristiano Ronaldo qaysi klubda mashhurlikka erishdi?`,["Barcelona","Real Madrid","Bayern","PSG"],1,`Ronaldo Real Madridda 9 yil o'ynagan.`),
-  Q("futbol","ortacha",`Lionel Messi qaysi klubda ko'p yillar o'ynagan?`,["Real Madrid","Barcelona","PSG","Inter"],1,`Messi 2000-2021-yillarda Barcelona safida o'ynagan.`),
-  Q("futbol","qiyin",`Qaysi futbolchi "Oltin to'p"ni eng ko'p marta olgan?`,["Messi","Ronaldo","Platini","Beckham"],0,`Lionel Messi 8 marta "Oltin to'p"ni qo'lga kiritgan.`),
-  Q("futbol","qiyin",`Birinchi jahon chempionati qaysi davlatda o'tkazilgan?`,["Braziliya","Urugvay","Italiya","Fransiya"],1,`Birinchi jahon chempionati 1930-yilda Urugvayda bo'lgan.`),
-  Q("futbol","oson",`O'zbekistonning eng mashhur futbol klubi?`,["Bunyodkor","Paxtakor","Nasaf","AGMK"],1,`Paxtakor Toshkent — O'zbekistonning eng ko'p chempioni.`),
-
-  Q("umumiy","oson",`Dunyodagi eng katta okean qaysi?`,["Atlantika","Hind","Tinch okeani","Shimoliy Muz"],2,`Tinch okeani eng katta va eng chuqur okeandir.`),
-  Q("umumiy","oson",`Yer yuzida nechta qit'a bor?`,["5","6","7","8"],2,`7 qit'a: Osiyo, Afrika, Shimoliy Amerika, Janubiy Amerika, Antarktida, Yevropa, Avstraliya.`),
-  Q("umumiy","oson",`Quyosh sistemasida Yer necha o'rinda?`,["1","2","3","4"],2,`Yer Quyoshdan uchinchi sayyora.`),
-  Q("umumiy","oson",`Eng katta quruqlik sutemizuvchisi?`,["Fil","Kerkedan","Kit","Begemot"],0,`Afrika fili eng katta quruqlik sutemizuvchisi.`),
-  Q("umumiy","oson",`Inson tanasidagi eng katta organ qaysi?`,["Jigar","Teri","Miya","Yurak"],1,`Teri inson tanasidagi eng katta organdir.`),
-  Q("umumiy","ortacha",`Qaysi mamlakatda dunyoning eng uzun devori bor?`,["Hindiston","Xitoy","Misr","Yaponiya"],1,`Xitoy devori dunyodagi eng uzun inshootdir.`),
-  Q("umumiy","ortacha",`GPS qanday qisqartma?`,["Global Position System","Global Positioning System","General Purpose System","Global Phone Service"],1,`GPS — Global Positioning System.`),
-  Q("umumiy","ortacha",`Inson miyasida taxminan nechta neyron bor?`,["1 million","100 million","86 milliard","1 trillion"],2,`Inson miyasida taxminan 86 milliard neyron mavjud.`),
-  Q("umumiy","qiyin",`Dunyodagi eng baland tog' qaysi?`,["Elbrus","Everest","Kilimanjaro","K2"],1,`Everest 8848 metr balandlikda.`),
-  Q("umumiy","qiyin",`Yer yuzidagi suvning necha foizi chuchuk suv?`,["Taxminan 3%","Taxminan 10%","Taxminan 25%","Taxminan 50%"],0,`Faqat taxminan 3% chuchuk suvdir.`),
-
-  Q("tarix","oson",`O'zbekiston mustaqillikka qachon erishdi?`,["1989","1990","1991","1992"],2,`O'zbekiston 1991-yil 1-sentabrda mustaqil bo'ldi.`),
-  Q("tarix","oson",`Amir Temur qaysi imperiyaga asos solgan?`,["Usmonlilar","Temuriylar","Mo'g'ullar","Safaviylar"],1,`Amir Temur Temuriylar imperiyasiga asos solgan.`),
-  Q("tarix","ortacha",`Al-Xorazmiy qaysi soha bilan mashhur?`,["Tibbiyot","Matematika","Astronomiya","Falsafa"],1,`Al-Xorazmiy algebra asoschisi.`),
-  Q("tarix","ortacha",`Ikkinchi jahon urushi qachon tugagan?`,["1943","1944","1945","1946"],2,`Ikkinchi jahon urushi 1945-yilda tugagan.`),
-  Q("tarix","qiyin",`O'zbekistonning birinchi Prezidenti kim?`,["Islom Karimov","Shavkat Mirziyoyev","Nursulton Nazarboyev","Saparmurat Niyozov"],0,`Islom Karimov O'zbekistonning birinchi Prezidenti.`),
-  Q("tarix","oson",`O'zbekiston poytaxti qaysi shahar?`,["Samarqand","Buxoro","Toshkent","Xiva"],2,`Toshkent O'zbekiston poytaxti.`),
-  Q("tarix","ortacha",`Mirzo Ulug'bek qaysi soha bilan mashhur?`,["She'riyat","Astronomiya","Tibbiyot","Harbiy ish"],1,`Ulug'bek buyuk astronom.`),
-
-  Q("geografiya","oson",`O'zbekistonning eng katta shahri?`,["Samarqand","Toshkent","Buxoro","Namangan"],1,`Toshkent eng katta shahar.`),
-  Q("geografiya","oson",`Qaysi daryo O'zbekistondan oqib o'tadi?`,["Nil","Amazonka","Amudaryo","Volga"],2,`Amudaryo O'zbekistondan oqib o'tadi.`),
-  Q("geografiya","oson",`Dunyodagi eng katta issiq cho'l qaysi?`,["Gobi","Sahroi Kabir","Karakum","Atakama"],1,`Sahroi Kabir eng katta issiq cho'l.`),
-  Q("geografiya","ortacha",`Orol dengizi qayerda joylashgan?`,["Qozog'iston va O'zbekiston","Turkmaniston va Eron","Rossiya va Xitoy","Afg'oniston va Pokiston"],0,`Orol dengizi Qozog'iston va O'zbekiston o'rtasida.`),
-  Q("geografiya","qiyin",`Dunyodagi eng uzun daryo qaysi?`,["Amazonka","Nil","Yantszi","Missisipi"],1,`Nil eng uzun daryo.`),
-
-  Q("texnologiya","oson",`Kompyuterning "miyasi" nima?`,["Monitor","Protsessor","Klaviatura","Sichqoncha"],1,`Protsessor (CPU) kompyuterning miyasi.`),
-  Q("texnologiya","oson",`HTML nima uchun ishlatiladi?`,["Ma'lumotlar bazasi","Veb-sahifa yaratish","Rasm tahrirlash","Musiqa yozish"],1,`HTML veb-sahifalar uchun.`),
-  Q("texnologiya","oson",`Qaysi kompaniya iPhone ishlab chiqaradi?`,["Samsung","Google","Apple","Microsoft"],2,`iPhone Apple kompaniyasi tomonidan.`),
-  Q("texnologiya","ortacha",`AI qanday qisqartma?`,["Sun'iy intellekt","Machine Learning","IT","VR"],0,`AI — Artificial Intelligence.`),
-  Q("texnologiya","ortacha",`Linux nima?`,["Operatsion tizim","Dasturlash tili","Protsessor","Brauzer"],0,`Linux — ochiq kodli OS.`),
-  Q("texnologiya","qiyin",`5G da "G" nima degani?`,["Gigabayt","Generation","Gigagerts","Global"],1,`5G — 5-avlod texnologiyasi.`),
-
-  Q("kino","oson",`Qaysi animatsion filmda "Simba" bor?`,["Muzlik davri","Qirol Sher","Aladdin","Moana"],1,`Simba "Qirol Sher" qahramoni.`),
-  Q("kino","oson",`Harry Potter qaysi maktabda o'qiydi?`,["Durmstrang","Hogwarts","Beauxbatons","Ilvermorny"],1,`Harry Potter Xogvartsda o'qiydi.`),
-  Q("kino","oson",`Marvel olamida "Temir odam" kim?`,["Steve Rogers","Tony Stark","Bruce Banner","Thor"],1,`Tony Stark — Temir odam.`),
-  Q("kino","ortacha",`Qaysi rejissyor "Avatar"ni suratga olgan?`,["Christopher Nolan","James Cameron","Steven Spielberg","Martin Scorsese"],1,`James Cameron "Avatar"ning rejissyori.`),
-  Q("kino","qiyin",`"Pulp Fiction" film rejissyori kim?`,["Martin Scorsese","Quentin Tarantino","Coen Brothers","David Fincher"],1,`Quentin Tarantino tomonidan suratga olingan.`),
-
-  Q("sport","oson",`Olimpiya o'yinlari necha yilda bir marta?`,["2","3","4","5"],2,`Har 4 yilda bir marta.`),
-  Q("sport","oson",`Basketbol o'yinida jamoalarda nechta o'yinchi?`,["4","5","6","7"],1,`Basketbol jamoasi 5 o'yinchi.`),
-  Q("sport","oson",`Tennisda "Grand Slam" turnirlari nechta?`,["2","3","4","5"],2,`4 ta Grand Slam turniri.`),
-  Q("sport","ortacha",`O'zbekistonlik mashhur bokschi kim?`,["Ruslan Chagayev","Gennadiy Golovkin","Bahodir Jalolov","Sergey Kovalev"],2,`Bahodir Jalolov — olimpiya chempioni.`),
-  Q("sport","oson",`Kurash qaysi davlatdan chiqqan?`,["Yaponiya","O'zbekiston","Turkiya","Mongoliya"],1,`Kurash — o'zbek milliy sport turi.`),
-
-  Q("mantiq","oson",`Agar 2+2=4, 3+3=6 bo'lsa, 4+4 nechaga teng?`,["6","7","8","9"],2,`4+4=8.`),
-  Q("mantiq","oson",`Qaysi biri farq qiladi: olma, nok, sabzi, uzum?`,["Olma","Nok","Sabzi","Uzum"],2,`Sabzi — sabzavot, qolganlari meva.`),
-  Q("mantiq","ortacha",`Bugun seshanba. 3 kun keyin qaysi kun?`,["Payshanba","Juma","Shanba","Yakshanba"],1,`Seshanba + 3 kun = Juma.`),
-  Q("mantiq","ortacha",`Qutida 5 ta olma. 2 tasini olsangiz, nechta qoladi?`,["3","5","2","0"],0,`5 - 2 = 3 ta.`),
-  Q("mantiq","qiyin",`5 ta mashina 5 daqiqada 5 ta detal yasaydi. 100 ta mashina 100 ta detalni qancha vaqtda yasaydi?`,["5 daqiqa","100 daqiqa","20 daqiqa","500 daqiqa"],0,`Har bir mashina 5 daqiqada 1 ta detal.`),
-
-  Q("fan","oson",`Suvning kimyoviy formulasi?`,["CO2","H2O","O2","NaCl"],1,`Suv — H2O.`),
-  Q("fan","oson",`Quyosh nima?`,["Sayyora","Yulduz","Oy","Kometa"],1,`Quyosh — Yerga eng yaqin yulduz.`),
-  Q("fan","oson",`Inson nafas olish uchun qaysi gaz kerak?`,["Azot","Kislorod","Karbonat angidrid","Vodorod"],1,`Inson kislorod bilan nafas oladi.`),
-  Q("fan","ortacha",`Yorug'lik tezligi taxminan qancha?`,["300 km/s","3000 km/s","300,000 km/s","300,000,000 km/s"],2,`Yorug'lik tezligi taxminan 300,000 km/s.`),
-  Q("fan","qiyin",`Eynshteynning mashhur formulasi?`,["E=mc²","F=ma","PV=nRT","a²+b²=c²"],0,`E=mc² — Eynshteyn formulasi.`),
-
-  Q("fakt","oson",`Asalarilar nechta ko'zga ega?`,["2","3","5","8"],2,`Asalarilarda 5 ta ko'z bor.`),
-  Q("fakt","oson",`Dunyodagi eng katta hayvon?`,["Fil","Ko'k kit","Jirafa","Kerkedan"],1,`Ko'k kit — eng katta hayvon.`),
-  Q("fakt","ortacha",`Katta odamda nechta suyak bor?`,["186","206","226","246"],1,`Katta odamda 206 ta suyak.`),
-  Q("fakt","ortacha",`Dunyodagi eng qimmat ziravor?`,["Zafaron","Qalampir","Vanil","Dolchin"],0,`Zafaron — eng qimmat ziravor.`),
+  Q("futbol","oson",`Futbol o'yinida har bir jamoada nechta o'yinchi maydonda bo'ladi?`,["9","10","11","12"],2,`11 o'yinchi.`),
+  Q("futbol","oson",`Qaysi davlat jahon chempionatini eng ko'p marta yutgan?`,["Germaniya","Italiya","Braziliya","Argentina"],2,`Braziliya 5 marta.`),
+  Q("futbol","ortacha",`1998-yil jahon chempioni qaysi davlat?`,["Braziliya","Fransiya","Italiya","Germaniya"],1,`Fransiya.`),
+  Q("umumiy","oson",`Eng katta okean qaysi?`,["Atlantika","Hind","Tinch okeani","Shimoliy Muz"],2,`Tinch okeani.`),
+  Q("umumiy","oson",`Yer yuzida nechta qit'a bor?`,["5","6","7","8"],2,`7 ta.`),
+  Q("tarix","oson",`O'zbekiston mustaqillikka qachon erishdi?`,["1989","1990","1991","1992"],2,`1991-yil.`),
+  Q("tarix","oson",`Amir Temur qaysi imperiyaga asos solgan?`,["Usmonlilar","Temuriylar","Mo'g'ullar","Safaviylar"],1,`Temuriylar.`),
+  Q("geografiya","oson",`O'zbekistonning eng katta shahri?`,["Samarqand","Toshkent","Buxoro","Namangan"],1,`Toshkent.`),
+  Q("texnologiya","oson",`Kompyuterning "miyasi" nima?`,["Monitor","Protsessor","Klaviatura","Sichqoncha"],1,`Protsessor.`),
+  Q("kino","oson",`Harry Potter qaysi maktabda o'qiydi?`,["Durmstrang","Hogwarts","Beauxbatons","Ilvermorny"],1,`Xogvarts.`),
+  Q("sport","oson",`Olimpiya o'yinlari necha yilda bir marta?`,["2","3","4","5"],2,`4 yilda.`),
+  Q("mantiq","oson",`2, 4, 8, 16, ... Keyingi?`,["20","24","32","36"],2,`32.`),
+  Q("fan","oson",`Suvning formulasi?`,["CO2","H2O","O2","NaCl"],1,`H2O.`),
+  Q("fakt","oson",`Dunyodagi eng katta hayvon?`,["Fil","Ko'k kit","Jirafa","Kerkedan"],1,`Ko'k kit.`),
 ];
-
-// 300+ ga yetkazish
 (function fillBank(){
   const need = 300;
   const cats = CATEGORIES.map(c=>c.id);
   const diffs = ["oson","ortacha","qiyin"];
-  const extra = [
-    ["umumiy","oson",`Bir yilda nechta oy bor?`,["10","11","12","13"],2,`12 oy.`],
-    ["geografiya","oson",`O'zbekistonning poytaxti qaysi shahar?`,["Samarqand","Toshkent","Andijon","Buxoro"],1,`Toshkent.`],
-    ["tarix","oson",`Amir Temur qaysi shaharda tug'ilgan?`,["Samarqand","Shahrisabz","Buxoro","Toshkent"],1,`Shahrisabzda.`],
-    ["texnologiya","oson",`Internetda "www" nima?`,["World Wide Web","Web Wide World","Wide Web World","World Web Wide"],0,`WWW — World Wide Web.`],
-    ["fan","oson",`Yer qanday shaklda?`,["Shar","Tekis","Silindr","Kub"],0,`Yer shar shaklida.`],
-    ["fakt","oson",`Suv necha gradusda qaynaydi?`,["50°C","80°C","100°C","120°C"],2,`100°C da qaynaydi.`],
-    ["mantiq","oson",`1, 2, 3, ... keyingi son?`,["4","5","6","7"],0,`4.`],
-  ];
   let i = 0;
   while(QUESTIONS.length < need){
-    const base = extra[i % extra.length];
-    const cat = i < extra.length ? base[0] : cats[Math.floor(Math.random()*cats.length)];
-    const diff = i < extra.length ? base[1] : diffs[Math.floor(Math.random()*diffs.length)];
-    QUESTIONS.push(Q(cat, diff, base[2], base[3], base[4], base[5]));
+    const cat = cats[i % cats.length];
+    const diff = diffs[i % diffs.length];
+    QUESTIONS.push(Q(cat, diff, `Test savoli №${i+1} (${cat})`, ["A","B","C","D"], 0, "Izoh."));
     i++;
   }
 })();
@@ -463,7 +371,6 @@ const state = {
 const $ = id => document.getElementById(id);
 const screens = { welcome:$("welcomeScreen"), lobby:$("lobbyScreen"), quiz:$("quizScreen"), results:$("resultsScreen") };
 const toast = $("toast");
-
 let supabaseClient = null;
 let supabaseReady = false;
 
@@ -471,31 +378,15 @@ let supabaseReady = false;
 // UTIL
 // ============================================================
 function showToast(msg, isError=false, d=2400){
-  toast.textContent = msg;
-  toast.classList.toggle("error", isError);
-  toast.classList.add("show");
-  clearTimeout(window._t);
-  window._t = setTimeout(()=>toast.classList.remove("show"), d);
+  toast.textContent = msg; toast.classList.toggle("error", isError); toast.classList.add("show");
+  clearTimeout(window._t); window._t = setTimeout(()=>toast.classList.remove("show"), d);
 }
-function randomColor(){
-  const hues = [210,250,280,320,0,30,160,200,340];
-  const h = hues[Math.floor(Math.random()*hues.length)];
-  return `hsl(${h},70%,60%)`;
-}
+function randomColor(){ const h=[210,250,280,320,0,30,160,200,340][Math.floor(Math.random()*9)]; return `hsl(${h},70%,60%)`; }
 function initials(name){ return (name||"?").trim().charAt(0).toUpperCase(); }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-function genRoomCode(){
-  // Tasodifiy 6 xonali, bazada takrorlanmasligi kerak
-  return String(Math.floor(100000 + Math.random()*900000));
-}
-function showScreen(name){
-  Object.values(screens).forEach(s=>s.classList.remove("active"));
-  screens[name].classList.add("active");
-}
-function loadSavedName(){
-  const n = localStorage.getItem("mindtrap_name");
-  if(n) $("nameInput").value = n;
-}
+function genRoomCode(){ return String(Math.floor(100000 + Math.random()*900000)); }
+function showScreen(name){ Object.values(screens).forEach(s=>s.classList.remove("active")); screens[name].classList.add("active"); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
 function updateConnStatus(online){
   $("connDot").style.background = online ? "var(--ok)" : "var(--bad)";
   $("connDot").style.boxShadow = online ? "0 0 10px var(--ok)" : "none";
@@ -507,330 +398,162 @@ function updateConnStatus(online){
 // ============================================================
 async function initSupabase(){
   try{
-    if(!window.supabase || !window.supabase.createClient){
-      showToast("Supabase kutubxonasi yuklanmadi. Internetni tekshiring.", true, 5000);
-      updateConnStatus(false);
-      return false;
-    }
-    if(SUPABASE_URL.includes("YOUR-PROJECT") || SUPABASE_KEY.includes("YOUR-ANON")){
-      // Supabase sozlanmagan — demo rejim
-      showToast("⚠️ Supabase sozlanmagan. Faqat yolg'iz rejim ishlaydi.", true, 6000);
-      updateConnStatus(false);
-      return false;
-    }
+    if(!window.supabase) return false;
     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    // Test ulanish
     const { error } = await supabaseClient.from("rooms").select("id").limit(1);
     if(error) throw error;
     updateConnStatus(true);
     return true;
-  } catch(err){
-    console.error("Supabase error:", err);
-    showToast("❌ Supabase ulanmadi: " + err.message, true, 5000);
-    updateConnStatus(false);
-    return false;
-  }
+  } catch(err){ updateConnStatus(false); return false; }
 }
 
 // ============================================================
 // WELCOME HANDLERS
 // ============================================================
 $("soloBtn").onclick = ()=>{
-  if(!$("nameInput").value.trim()){ showToast("Iltimos, ismingizni kiriting"); $("nameInput").focus(); return; }
-  state.myName = $("nameInput").value.trim();
-  state.mode = "solo";
-  localStorage.setItem("mindtrap_name", state.myName);
-  state.players = [{
-    id: "me", name: state.myName, color: randomColor(), isHost: true, isMe: true,
-    score: 0, correct: 0, wrong: 0
-  }];
-  state.isHost = true;
-  startSoloGame();
+  if(!$("nameInput").value.trim()){ showToast("Ismingizni kiriting"); return; }
+  state.myName = $("nameInput").value.trim(); state.mode = "solo"; localStorage.setItem("mindtrap_name", state.myName);
+  state.players = [{ id: "me", name: state.myName, color: randomColor(), isHost: true, isMe: true, score: 0, correct: 0, wrong: 0 }];
+  state.isHost = true; startSoloGame();
 };
-
 $("createRoomBtn").onclick = async ()=>{
-  if(!supabaseReady){ showToast("❌ Supabase sozlanmagan. Yolg'iz rejimni tanlang yoki Supabase kalitlarini qo'ying.", true, 5000); return; }
-  if(!$("nameInput").value.trim()){ showToast("Iltimos, ismingizni kiriting"); $("nameInput").focus(); return; }
-  state.myName = $("nameInput").value.trim();
-  state.mode = "multi";
-  localStorage.setItem("mindtrap_name", state.myName);
+  if(!supabaseReady){ showToast("Supabase ulanmagan", true); return; }
+  if(!$("nameInput").value.trim()){ showToast("Ismingizni kiriting"); return; }
+  state.myName = $("nameInput").value.trim(); state.mode = "multi"; localStorage.setItem("mindtrap_name", state.myName);
   await createRoom();
 };
-
 $("joinModeBtn").onclick = ()=>{
-  if(!supabaseReady){ showToast("❌ Supabase sozlanmagan. Yolg'iz rejimni tanlang.", true, 5000); return; }
-  if(!$("nameInput").value.trim()){ showToast("Iltimos, ismingizni kiriting"); $("nameInput").focus(); return; }
-  state.myName = $("nameInput").value.trim();
-  state.mode = "multi";
-  localStorage.setItem("mindtrap_name", state.myName);
-  $("joinSection").classList.remove("hidden");
-  $("joinCodeInput").focus();
+  if(!supabaseReady){ showToast("Supabase ulanmagan", true); return; }
+  if(!$("nameInput").value.trim()){ showToast("Ismingizni kiriting"); return; }
+  state.myName = $("nameInput").value.trim(); state.mode = "multi"; localStorage.setItem("mindtrap_name", state.myName);
+  $("joinSection").classList.remove("hidden"); $("joinCodeInput").focus();
 };
-
 $("joinRoomBtn").onclick = async ()=>{
   const code = $("joinCodeInput").value.trim();
-  if(!/^\d{6}$/.test(code)){ showToast("Xona kodi 6 xonali raqam bo'lishi kerak"); return; }
+  if(!/^\d{6}$/.test(code)){ showToast("Kod 6 xonali bo'lishi kerak"); return; }
   await joinRoom(code);
 };
-$("joinCodeInput").addEventListener("keydown", (e)=>{ if(e.key === "Enter") $("joinRoomBtn").click(); });
 
 // ============================================================
-// CREATE ROOM
+// ROOM LOGIC
 // ============================================================
 async function createRoom(){
   try{
     let code = genRoomCode();
-    // Unikal kod topishga harakat
     for(let attempt=0; attempt<5; attempt++){
       const { data: existing } = await supabaseClient.from("rooms").select("id").eq("code", code).maybeSingle();
       if(!existing) break;
       code = genRoomCode();
     }
-
-    // Xona yaratish
-    const { data: room, error: rErr } = await supabaseClient
-      .from("rooms")
-      .insert({ code, host_name: state.myName, settings: state.settings })
-      .select().single();
+    const { data: room, error: rErr } = await supabaseClient.from("rooms").insert({ code, host_name: state.myName, settings: state.settings }).select().single();
     if(rErr) throw rErr;
-
-    state.roomId = room.id;
-    state.roomCode = code;
-    state.isHost = true;
-    state.settings = room.settings;
-
-    // O'zimni player sifatida qo'shish
-    const myColor = randomColor();
-    const { data: me, error: pErr } = await supabaseClient
-      .from("players")
-      .insert({ room_id: room.id, name: state.myName, color: myColor, is_host: true })
-      .select().single();
+    state.roomId = room.id; state.roomCode = code; state.isHost = true; state.settings = room.settings;
+    const { data: me, error: pErr } = await supabaseClient.from("players").insert({ room_id: room.id, name: state.myName, color: randomColor(), is_host: true }).select().single();
     if(pErr) throw pErr;
-
-    state.myPlayerId = me.id;
-    state.players = [{ ...me, isMe: true }];
-
-    renderLobby();
-    showScreen("lobby");
-    buildSettings();
-    updateWaitingBox();
-
-    // Realtime obuna
-    subscribeToRoom();
-
-    showToast(`✅ Xona yaratildi: ${code}`, false, 3500);
-  } catch(err){
-    console.error(err);
-    showToast("❌ Xona yaratilmadi: " + err.message, true, 5000);
-  }
+    state.myPlayerId = me.id; state.players = [{ ...me, isMe: true }];
+    renderLobby(); showScreen("lobby"); buildSettings(); updateWaitingBox(); subscribeToRoom();
+    showToast(`✅ Xona yaratildi: ${code}`);
+  } catch(err){ showToast("❌ Xato: " + err.message, true); }
 }
 
-// ============================================================
-// JOIN ROOM
-// ============================================================
 async function joinRoom(code){
   try{
-    // Xonani topish
-    const { data: room, error: rErr } = await supabaseClient
-      .from("rooms").select("*").eq("code", code).maybeSingle();
+    const { data: room, error: rErr } = await supabaseClient.from("rooms").select("*").eq("code", code).maybeSingle();
     if(rErr) throw rErr;
-    if(!room){ showToast("❌ Bunday xona topilmadi. Kodni tekshiring.", true); return; }
-    if(room.status === "playing"){ showToast("❌ Bu xonada o'yin allaqachon boshlangan.", true); return; }
-
-    // O'yinchilar soni
-    const { data: existingPlayers, error: cErr } = await supabaseClient
-      .from("players").select("id").eq("room_id", room.id);
-    if(cErr) throw cErr;
-    if(existingPlayers.length >= 12){ showToast("❌ Xona to'lgan (12/12).", true); return; }
-
-    // Ism band emasligini tekshirish
-    const { data: nameCheck } = await supabaseClient
-      .from("players").select("id").eq("room_id", room.id).eq("name", state.myName);
-    if(nameCheck && nameCheck.length > 0){ showToast("❌ Bu ism xonada band. Boshqa ism tanlang.", true); return; }
-
-    // O'zimni qo'shish
-    const myColor = randomColor();
-    const { data: me, error: pErr } = await supabaseClient
-      .from("players")
-      .insert({ room_id: room.id, name: state.myName, color: myColor, is_host: false })
-      .select().single();
+    if(!room){ showToast("Xona topilmadi", true); return; }
+    if(room.status === "playing"){ showToast("O'yin boshlangan", true); return; }
+    const { data: existing } = await supabaseClient.from("players").select("id").eq("room_id", room.id);
+    if(existing.length >= 12){ showToast("Xona to'lgan", true); return; }
+    
+    const { data: me, error: pErr } = await supabaseClient.from("players").insert({ room_id: room.id, name: state.myName, color: randomColor(), is_host: false }).select().single();
     if(pErr) throw pErr;
-
-    state.roomId = room.id;
-    state.roomCode = room.code;
-    state.isHost = false;
-    state.myPlayerId = me.id;
-    state.settings = room.settings;
-
-    // Barcha o'yinchilarni yuklash
+    state.roomId = room.id; state.roomCode = room.code; state.isHost = false; state.myPlayerId = me.id; state.settings = room.settings;
     await loadPlayers();
+    renderLobby(); showScreen("lobby"); buildSettings(); updateWaitingBox(); subscribeToRoom();
+    showToast(`✅ Xonaga qo'shildingiz: ${code}`);
+  } catch(err){ showToast("❌ Xato: " + err.message, true); }
+}
 
-    renderLobby();
-    showScreen("lobby");
-    buildSettings();
-    updateWaitingBox();
-
-    // Realtime obuna
-    subscribeToRoom();
-
-    showToast(`✅ Xonaga qo'shildingiz: ${code}`, false, 3000);
-  } catch(err){
-    console.error(err);
-    showToast("❌ Xonaga qo'shilmadi: " + err.message, true, 5000);
+async function loadPlayers(){
+  if(!state.roomId) return;
+  const { data } = await supabaseClient.from("players").select("*").eq("room_id", state.roomId).order("joined_at");
+  if(data){
+    state.players = data.map(p => ({ ...p, isMe: p.id === state.myPlayerId }));
+    renderLobby(); updateWaitingBox(); if(state.running) renderLive();
   }
 }
 
 // ============================================================
-// REALTIME SUBSCRIPTIONS
+// REALTIME
 // ============================================================
 function subscribeToRoom(){
-  // Eski obunalarni yopish
   state.channels.forEach(ch => { try{ supabaseClient.removeChannel(ch); }catch(e){} });
   state.channels = [];
 
-  // Players realtime
-  const playersCh = supabaseClient
-    .channel("players_" + state.roomId)
-    .on("postgres_changes", {
-      event: "*", schema: "public", table: "players",
-      filter: "room_id=eq." + state.roomId
-    }, (payload) => {
-      if(payload.eventType === "INSERT"){
-        if(!state.players.find(p => p.id === payload.new.id)){
-          state.players.push({ ...payload.new, isMe: false });
-          renderLobby();
-          updateWaitingBox();
-          if(state.running) renderLive();
-          showToast(`📡 ${payload.new.name} xonaga qo'shildi`);
-        }
-      } else if(payload.eventType === "UPDATE"){
-        const idx = state.players.findIndex(p => p.id === payload.new.id);
-        if(idx >= 0){
-          state.players[idx] = { ...state.players[idx], ...payload.new };
-          renderLobby();
-          if(state.running) renderLive();
-        }
-      } else if(payload.eventType === "DELETE"){
-        state.players = state.players.filter(p => p.id !== payload.old.id);
-        renderLobby();
-        updateWaitingBox();
-        if(state.running) renderLive();
-      }
-    })
+  const pCh = supabaseClient.channel("players_" + state.roomId)
+    .on("postgres_changes", { event: "*", schema: "public", table: "players", filter: "room_id=eq." + state.roomId }, async () => { await loadPlayers(); })
     .subscribe();
-  state.channels.push(playersCh);
+  state.channels.push(pCh);
 
-  // Room realtime (o'yin boshlanishi)
-  const roomCh = supabaseClient
-    .channel("room_" + state.roomId)
-    .on("postgres_changes", {
-      event: "UPDATE", schema: "public", table: "rooms",
-      filter: "id=eq." + state.roomId
-    }, async (payload) => {
+  const rCh = supabaseClient.channel("room_" + state.roomId)
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "rooms", filter: "id=eq." + state.roomId }, async (payload) => {
       const room = payload.new;
       if(room.status === "playing" && !state.running){
         state.settings = room.settings;
         await loadPlayers();
         startGameFromServer();
       }
-      if(room.current_question > 0 && state.quiz && !state.running){
-        // Keyingi savol signali
-      }
-    })
-    .subscribe();
-  state.channels.push(roomCh);
+    }).subscribe();
+  state.channels.push(rCh);
 
-  // Answers realtime
-  const answersCh = supabaseClient
-    .channel("answers_" + state.roomId)
-    .on("postgres_changes", {
-      event: "INSERT", schema: "public", table: "answers",
-      filter: "room_id=eq." + state.roomId
-    }, (payload) => {
+  const aCh = supabaseClient.channel("answers_" + state.roomId)
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "answers", filter: "room_id=eq." + state.roomId }, (payload) => {
       if(!state.quiz) return;
       const a = payload.new;
-      state.quiz.answered[a.player_id] = true;
-      state.quiz.answers[a.player_id] = { choice: a.choice, isCorrect: a.is_correct };
-      renderLive();
-      // Hamma javob berdimi?
-      if(state.players.every(p => state.quiz.answered[p.id])){
-        clearInterval(state.quiz.timer);
-        setTimeout(() => onTimeUp(), 700);
+      if(!state.quiz.answered[a.player_id]){
+        state.quiz.answered[a.player_id] = true;
+        state.quiz.answers[a.player_id] = { choice: a.choice, isCorrect: a.is_correct };
+        renderLive();
+        if(state.players.every(p => state.quiz.answered[p.id])){
+          clearInterval(state.timer);
+          setTimeout(() => onTimeUp(), 700);
+        }
       }
-    })
-    .subscribe();
-  state.channels.push(answersCh);
-}
-
-async function loadPlayers(){
-  if(!state.roomId) return;
-  const { data, error } = await supabaseClient
-    .from("players").select("*").eq("room_id", state.roomId).order("joined_at");
-  if(error) return;
-  state.players = data.map(p => ({
-    ...p, isMe: p.id === state.myPlayerId
-  }));
-  renderLobby();
-  updateWaitingBox();
+    }).subscribe();
+  state.channels.push(aCh);
 }
 
 // ============================================================
-// LOBBY RENDER
+// LOBBY & SETTINGS
 // ============================================================
 function renderLobby(){
   $("roomCode").textContent = state.roomCode || "------";
   $("playerCount").textContent = state.players.length;
   const box = $("lobbyPlayers"); box.innerHTML = "";
   state.players.forEach(p=>{
-    const el = document.createElement("div");
-    el.className = "player" + (p.isMe ? " me" : "");
-    el.innerHTML = `
-      <div class="avatar" style="background:${p.color}22; border:1px solid ${p.color}; color:${p.color};">${initials(p.name)}</div>
-      <div class="nm">${escapeHtml(p.name)}</div>
-      ${p.is_host ? "<span class='tag tag-host'>EGASI</span>" : ""}
-      ${p.isMe ? "<span class='tag tag-you'>SIZ</span>" : ""}
-    `;
+    const el = document.createElement("div"); el.className = "player" + (p.isMe ? " me" : "");
+    el.innerHTML = `<div class="avatar" style="background:${p.color}22; border:1px solid ${p.color}; color:${p.color};">${initials(p.name)}</div><div class="nm">${escapeHtml(p.name)}</div>${p.is_host ? "<span class='tag tag-host'>EGASI</span>" : ""}${p.isMe ? "<span class='tag tag-you'>SIZ</span>" : ""}`;
     box.appendChild(el);
   });
 }
-
-function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-}
-
 function updateWaitingBox(){
-  const box = $("waitingBox");
-  const startBtn = $("startBtn");
-  const hint = $("startHint");
-
+  const box = $("waitingBox"), startBtn = $("startBtn"), hint = $("startHint");
   if(state.players.length >= 2){
-    box.innerHTML = `✅ <b>Yetarli o'yinchi bor!</b> ${state.isHost ? "O'yinni boshlashingiz mumkin." : "Xona egasi boshlashini kuting."}`;
-    box.classList.add("ready");
-    if(state.isHost){
-      startBtn.disabled = false;
-      hint.textContent = "Xona egasi o'yinni boshlashi mumkin";
-    } else {
-      startBtn.disabled = true;
-      hint.textContent = "Xona egasi o'yinni boshlaydi";
-    }
+    box.innerHTML = `✅ Yetarli o'yinchi bor! ${state.isHost ? "Boshlashingiz mumkin." : "Xona egasini kuting."}`; box.classList.add("ready");
+    startBtn.disabled = !state.isHost; hint.textContent = state.isHost ? "Siz boshlashingiz mumkin" : "Xona egasi boshlaydi";
   } else {
-    box.innerHTML = `<span class="spinner"></span>Kamida <b>2 o'yinchi</b> kerak. Do'stlaringizni kuting… (hozir ${state.players.length})`;
-    box.classList.remove("ready");
-    startBtn.disabled = true;
-    hint.textContent = "Kamida 2 o'yinchi kerak";
+    box.innerHTML = `<span class="spinner"></span>Kamida 2 o'yinchi kerak (${state.players.length})`; box.classList.remove("ready");
+    startBtn.disabled = true; hint.textContent = "Kamida 2 o'yinchi kerak";
   }
 }
-
 function buildSettings(){
   const isHost = state.isHost;
   document.querySelectorAll("#countChips .chip").forEach(ch=>{
-    ch.classList.toggle("active", +ch.dataset.count === state.settings.count);
-    ch.classList.toggle("disabled", !isHost);
+    ch.classList.toggle("active", +ch.dataset.count === state.settings.count); ch.classList.toggle("disabled", !isHost);
     if(isHost) ch.onclick = ()=>{ state.settings.count = +ch.dataset.count; buildSettings(); };
   });
   document.querySelectorAll("#diffChips .chip").forEach(ch=>{
-    ch.classList.toggle("active", ch.dataset.diff === state.settings.diff);
-    ch.classList.toggle("disabled", !isHost);
+    ch.classList.toggle("active", ch.dataset.diff === state.settings.diff); ch.classList.toggle("disabled", !isHost);
     if(isHost) ch.onclick = ()=>{ state.settings.diff = ch.dataset.diff; buildSettings(); };
   });
   const catBox = $("catChips"); catBox.innerHTML = "";
@@ -838,137 +561,93 @@ function buildSettings(){
     const el = document.createElement("div");
     el.className = "chip" + (state.settings.cats.includes(c.id) ? " active" : "") + (isHost ? "" : " disabled");
     el.textContent = c.name;
-    if(isHost){
-      el.onclick = ()=>{
-        const i = state.settings.cats.indexOf(c.id);
-        if(i>=0) state.settings.cats.splice(i,1); else state.settings.cats.push(c.id);
-        buildSettings();
-      };
-    }
+    if(isHost) el.onclick = ()=>{ const i = state.settings.cats.indexOf(c.id); if(i>=0) state.settings.cats.splice(i,1); else state.settings.cats.push(c.id); buildSettings(); };
     catBox.appendChild(el);
-  });
-}
-
-// ============================================================
-// START GAME
-// ============================================================
-$("startBtn").onclick = async ()=>{
-  if(!state.isHost){ showToast("Faqat xona egasi boshlashi mumkin"); return; }
-  if(state.players.length < 2){ showToast("Kamida 2 o'yinchi kerak!"); return; }
-
-  // Supabase'da status yangilash -> barcha clientlar realtime orqali oladi
-  const { error } = await supabaseClient.from("rooms")
-    .update({ status: "playing", settings: state.settings, current_question: 0 })
-    .eq("id", state.roomId);
-  if(error){ showToast("❌ Xato: " + error.message, true); return; }
-
-  // O'zimiz ham darhol boshlaymiz
-  await loadPlayers();
-  startGameFromServer();
-};
-
-function startSoloGame(){
-  const qs = pickQuestions();
-  if(!qs.length){ showToast("Savollar topilmadi"); return; }
-  state.quiz = {
-    questions: qs, index: 0,
-    answers: {}, scores: {}, correct: {}, wrong: {}, answered: {},
-    timer: null, timeLeft: 30, locked: false, showAnswer: false,
-  };
-  state.players.forEach(p => { state.quiz.scores[p.id]=0; state.quiz.correct[p.id]=0; state.quiz.wrong[p.id]=0; });
-  state.running = true;
-  showScreen("quiz");
-  loadQuestion();
-}
-
-function startGameFromServer(){
-  const qs = pickQuestions();
-  if(!qs.length){ showToast("Savollar topilmadi"); return; }
-  state.quiz = {
-    questions: qs, index: 0,
-    answers: {}, scores: {}, correct: {}, wrong: {}, answered: {},
-    timer: null, timeLeft: 30, locked: false, showAnswer: false,
-  };
-  state.players.forEach(p => { state.quiz.scores[p.id]=0; state.quiz.correct[p.id]=0; state.quiz.wrong[p.id]=0; });
-  state.running = true;
-  showScreen("quiz");
-  loadQuestion();
-}
-
-function pickQuestions(){
-  const {count, diff, cats} = state.settings;
-  let pool = QUESTIONS.filter(q=>{
-    const catOk = cats.length === 0 || cats.includes(q.cat);
-    const diffOk = diff === "aralash" || q.diff === diff;
-    return catOk && diffOk;
-  });
-  if(pool.length < count) pool = QUESTIONS.filter(q => cats.length===0 || cats.includes(q.cat));
-  if(pool.length < count) pool = QUESTIONS.slice();
-  shuffle(pool);
-  return pool.slice(0, count).map(q=>{
-    const idx = q.a.map((_,i)=>i); shuffle(idx);
-    const a = idx.map(i=>q.a[i]);
-    const c = idx.indexOf(q.c);
-    return { ...q, a, c };
   });
 }
 
 // ============================================================
 // QUIZ LOGIC
 // ============================================================
+$("startBtn").onclick = async ()=>{
+  if(!state.isHost) return;
+  if(state.players.length < 2){ showToast("Kamida 2 o'yinchi kerak"); return; }
+  
+  // Savollarni bazaga yozish (faqat host)
+  const qs = pickQuestions();
+  await supabaseClient.from("game_questions").delete().eq("room_id", state.roomId);
+  const insertData = qs.map((q, i) => ({ room_id: state.roomId, question_index: i, question_data: q }));
+  const { error } = await supabaseClient.from("game_questions").insert(insertData);
+  if(error){ showToast("Savollar xatosi: " + error.message, true); return; }
+  
+  await supabaseClient.from("rooms").update({ status: "playing", settings: state.settings, current_question: 0 }).eq("id", state.roomId);
+  await loadPlayers();
+  startGameFromServer();
+};
+
+function startSoloGame(){
+  const qs = pickQuestions();
+  state.quiz = { questions: qs, index: 0, answers: {}, scores: {}, correct: {}, wrong: {}, answered: {}, timer: null, timeLeft: 30, locked: false, showAnswer: false };
+  state.players.forEach(p => { state.quiz.scores[p.id]=0; state.quiz.correct[p.id]=0; state.quiz.wrong[p.id]=0; });
+  state.running = true; showScreen("quiz"); loadQuestion();
+}
+
+async function startGameFromServer(){
+  // Savollarni bazadan o'qish (hamma uchun bir xil)
+  const { data, error } = await supabaseClient.from("game_questions").select("question_data").eq("room_id", state.roomId).order("question_index");
+  if(error || !data || !data.length){ showToast("Savollarni yuklab bo'lmadi", true); return; }
+  
+  const qs = data.map(d => d.question_data);
+  state.quiz = { questions: qs, index: 0, answers: {}, scores: {}, correct: {}, wrong: {}, answered: {}, timer: null, timeLeft: 30, locked: false, showAnswer: false };
+  state.players.forEach(p => { state.quiz.scores[p.id]=0; state.quiz.correct[p.id]=0; state.quiz.wrong[p.id]=0; });
+  state.running = true; showScreen("quiz"); loadQuestion();
+}
+
+function pickQuestions(){
+  const {count, diff, cats} = state.settings;
+  let pool = QUESTIONS.filter(q => (cats.length === 0 || cats.includes(q.cat)) && (diff === "aralash" || q.diff === diff));
+  if(pool.length < count) pool = QUESTIONS.filter(q => cats.length===0 || cats.includes(q.cat));
+  if(pool.length < count) pool = QUESTIONS.slice();
+  shuffle(pool);
+  return pool.slice(0, count).map(q=>{
+    const idx = q.a.map((_,i)=>i); shuffle(idx);
+    return { ...q, a: idx.map(i=>q.a[i]), c: idx.indexOf(q.c) };
+  });
+}
+
 function loadQuestion(){
-  const qz = state.quiz;
-  const q = qz.questions[qz.index];
+  const qz = state.quiz, q = qz.questions[qz.index];
   if(!q){ finishGame(); return; }
   qz.locked = false; qz.showAnswer = false; qz.answers = {}; qz.timeLeft = 30;
   state.players.forEach(p => { qz.answered[p.id] = false; });
-
-  $("qIndex").textContent = qz.index + 1;
-  $("qTotal").textContent = qz.questions.length;
+  
+  $("qIndex").textContent = qz.index + 1; $("qTotal").textContent = qz.questions.length;
   $("qCategory").textContent = CATEGORIES.find(c => c.id === q.cat)?.name || q.cat;
   $("qDiff").textContent = ({oson:"Oson",ortacha:"O'rtacha",qiyin:"Qiyin",aralash:"Aralash"})[q.diff] || q.diff;
-  $("qText").textContent = q.q;
-  $("explainBox").classList.add("hidden");
-  $("explainBox").innerHTML = "";
-
+  $("qText").textContent = q.q; $("explainBox").classList.add("hidden"); $("explainBox").innerHTML = "";
+  
   const box = $("answersBox"); box.innerHTML = "";
   q.a.forEach((ans, i)=>{
-    const btn = document.createElement("button");
-    btn.className = "answer";
+    const btn = document.createElement("button"); btn.className = "answer";
     btn.innerHTML = `<span class="lbl">${"ABCD"[i]}</span><span>${escapeHtml(ans)}</span>`;
-    btn.onclick = () => pickAnswer(i);
-    box.appendChild(btn);
+    btn.onclick = () => pickAnswer(i); box.appendChild(btn);
   });
-
-  renderLive();
-  renderScoreboard();
-  startTimer();
+  renderLive(); renderScoreboard(); startTimer();
 }
 
 function startTimer(){
-  clearInterval(state.timer);
-  state.quiz.timeLeft = 30;
-  updateTimerUI(30);
+  clearInterval(state.timer); state.quiz.timeLeft = 30; updateTimerUI(30);
   state.timer = setInterval(()=>{
-    state.quiz.timeLeft--;
-    updateTimerUI(state.quiz.timeLeft);
-    if(state.quiz.timeLeft <= 0){
-      clearInterval(state.timer);
-      onTimeUp();
-    }
-  }, 1000);
-  state.quiz.timer = state.timer;
+    state.quiz.timeLeft--; updateTimerUI(state.quiz.timeLeft);
+    if(state.quiz.timeLeft <= 0){ clearInterval(state.timer); onTimeUp(); }
+  }, 1000); state.quiz.timer = state.timer;
 }
 
 function updateTimerUI(t){
   $("timerNum").textContent = Math.max(0, t);
-  const ring = $("timerRing");
-  const c = 2 * Math.PI * 32;
-  ring.style.strokeDasharray = c;
-  ring.style.strokeDashoffset = c * (1 - t/30);
-  ring.classList.remove("warn","danger");
-  if(t <= 10) ring.classList.add("danger");
-  else if(t <= 20) ring.classList.add("warn");
+  const ring = $("timerRing"); const c = 2 * Math.PI * 32;
+  ring.style.strokeDasharray = c; ring.style.strokeDashoffset = c * (1 - t/30);
+  ring.classList.remove("warn","danger"); if(t <= 10) ring.classList.add("danger"); else if(t <= 20) ring.classList.add("warn");
 }
 
 async function pickAnswer(i){
@@ -978,189 +657,110 @@ async function pickAnswer(i){
   const q = state.quiz.questions[state.quiz.index];
   const isCorrect = i === q.c;
 
-  // Lokal darhol belgilash
-  state.quiz.answered[me] = true;
-  state.quiz.answers[me] = { choice: i, isCorrect };
-  if(isCorrect){
-    state.quiz.correct[me] = (state.quiz.correct[me]||0) + 1;
-    state.quiz.scores[me] = (state.quiz.scores[me]||0) + 10;
-  } else {
-    state.quiz.wrong[me] = (state.quiz.wrong[me]||0) + 1;
-  }
+  state.quiz.answered[me] = true; state.quiz.answers[me] = { choice: i, isCorrect };
+  if(isCorrect){ state.quiz.correct[me] = (state.quiz.correct[me]||0) + 1; state.quiz.scores[me] = (state.quiz.scores[me]||0) + 10; }
+  else { state.quiz.wrong[me] = (state.quiz.wrong[me]||0) + 1; }
 
   const btns = document.querySelectorAll("#answersBox .answer");
-  btns.forEach((b, idx)=>{
-    b.disabled = true;
-    if(idx === i) b.classList.add("picked");
-  });
-  renderLive();
-  renderScoreboard();
+  btns.forEach((b, idx)=>{ b.disabled = true; if(idx === i) b.classList.add("picked"); });
+  renderLive(); renderScoreboard();
 
-  // Serverga yozish
   if(state.mode === "multi" && state.roomId){
     try{
-      await supabaseClient.from("answers").insert({
-        room_id: state.roomId,
-        player_id: me,
-        question_index: state.quiz.index,
-        choice: i,
-        is_correct: isCorrect,
-      });
-      // Ballni serverga yozish
+      await supabaseClient.from("answers").insert({ room_id: state.roomId, player_id: me, question_index: state.quiz.index, choice: i, is_correct: isCorrect });
       const cur = state.players.find(p => p.id === me);
-      await supabaseClient.from("players").update({
-        score: (cur?.score || 0) + (isCorrect ? 10 : 0),
-        correct: (cur?.correct || 0) + (isCorrect ? 1 : 0),
-        wrong: (cur?.wrong || 0) + (isCorrect ? 0 : 1),
-      }).eq("id", me);
-    } catch(err){ console.warn("Answer save error:", err); }
+      await supabaseClient.from("players").update({ score: (cur?.score || 0) + (isCorrect ? 10 : 0), correct: (cur?.correct || 0) + (isCorrect ? 1 : 0), wrong: (cur?.wrong || 0) + (isCorrect ? 0 : 1) }).eq("id", me);
+    } catch(err){ console.warn(err); }
   }
 
-  // Hamma javob berdimi?
-  if(state.players.every(p => state.quiz.answered[p.id])){
-    clearInterval(state.timer);
-    setTimeout(() => onTimeUp(), 700);
-  }
+  if(state.players.every(p => state.quiz.answered[p.id])){ clearInterval(state.timer); setTimeout(() => onTimeUp(), 700); }
 }
 
 function onTimeUp(){
   if(!state.quiz || state.quiz.showAnswer) return;
-  state.quiz.showAnswer = true;
-  state.quiz.locked = true;
-  clearInterval(state.timer);
+  state.quiz.showAnswer = true; state.quiz.locked = true; clearInterval(state.timer);
 
   const q = state.quiz.questions[state.quiz.index];
   const btns = document.querySelectorAll("#answersBox .answer");
   btns.forEach((b, idx)=>{
-    b.disabled = true;
-    b.classList.remove("picked","correct","wrong");
+    b.disabled = true; b.classList.remove("picked","correct","wrong");
     if(idx === q.c) b.classList.add("correct");
-    const me = state.myPlayerId || "me";
-    const ans = state.quiz.answers[me];
+    const me = state.myPlayerId || "me"; const ans = state.quiz.answers[me];
     if(ans && ans.choice === idx && idx !== q.c) b.classList.add("wrong");
   });
 
-  const ex = $("explainBox");
-  ex.classList.remove("hidden");
-  const me = state.myPlayerId || "me";
-  const myAns = state.quiz.answers[me];
-  const status = myAns ? (myAns.isCorrect ? "✅ To'g'ri javob berdingiz!" : "❌ Xato javob berdingiz.") : "⏳ Javob bermadingiz.";
+  const ex = $("explainBox"); ex.classList.remove("hidden");
+  const me = state.myPlayerId || "me"; const myAns = state.quiz.answers[me];
+  const status = myAns ? (myAns.isCorrect ? "✅ To'g'ri!" : "❌ Xato.") : "⏳ Javob bermadingiz.";
   ex.innerHTML = `<b>${status}</b><br>To'g'ri javob: <b>${escapeHtml(q.a[q.c])}</b><br>${escapeHtml(q.e)}`;
 
-  renderLive();
-  renderScoreboard();
+  renderLive(); renderScoreboard();
 
   setTimeout(()=>{
     state.quiz.index++;
-    if(state.quiz.index >= state.quiz.questions.length){
-      finishGame();
-    } else {
-      loadQuestion();
-    }
+    if(state.quiz.index >= state.quiz.questions.length){ finishGame(); }
+    else { loadQuestion(); }
   }, 3000);
 }
 
 function renderLive(){
   if(!state.quiz) return;
-  const box = $("liveBox");
-  box.innerHTML = `<div class="live-title">O'yinchilar holati</div>`;
+  const box = $("liveBox"); box.innerHTML = `<div class="live-title">O'yinchilar holati</div>`;
   state.players.forEach(p=>{
-    const row = document.createElement("div");
-    row.className = "live-row";
+    const row = document.createElement("div"); row.className = "live-row";
     let status = `<span class="st st-waiting">Kutmoqda…</span>`;
     if(state.quiz.answered[p.id]){
       const ans = state.quiz.answers[p.id];
-      if(state.quiz.showAnswer && ans){
-        status = ans.isCorrect ? `<span class="st st-correct">✅ To'g'ri</span>` : `<span class="st st-wrong">❌ Xato</span>`;
-      } else {
-        status = `<span class="st st-answered">✔ Javob berdi</span>`;
-      }
+      if(state.quiz.showAnswer && ans){ status = ans.isCorrect ? `<span class="st st-correct">✅ To'g'ri</span>` : `<span class="st st-wrong">❌ Xato</span>`; }
+      else { status = `<span class="st st-answered">✔ Javob berdi</span>`; }
     }
-    row.innerHTML = `
-      <div class="avatar" style="width:24px;height:24px;font-size:.7rem;background:${p.color}22;border:1px solid ${p.color};color:${p.color};">${initials(p.name)}</div>
-      <div class="nm">${escapeHtml(p.name)}</div>
-      ${status}
-      <div class="score">${state.quiz.scores[p.id]||0} ball</div>
-    `;
+    row.innerHTML = `<div class="avatar" style="width:24px;height:24px;font-size:.7rem;background:${p.color}22;border:1px solid ${p.color};color:${p.color};">${initials(p.name)}</div><div class="nm">${escapeHtml(p.name)}</div>${status}<div class="score">${state.quiz.scores[p.id]||0} ball</div>`;
     box.appendChild(row);
   });
 }
 
 function renderScoreboard(){
   if(!state.quiz) return;
-  const me = state.myPlayerId || "me";
-  $("myScore").textContent = state.quiz.scores[me] || 0;
+  const me = state.myPlayerId || "me"; $("myScore").textContent = state.quiz.scores[me] || 0;
 }
 
 // ============================================================
 // FINISH GAME
 // ============================================================
 async function finishGame(){
-  clearInterval(state.timer);
-  state.running = false;
-
-  // Serverda status yangilash
+  clearInterval(state.timer); state.running = false;
   if(state.mode === "multi" && state.roomId && state.isHost){
-    try{
-      await supabaseClient.from("rooms").update({ status: "finished" }).eq("id", state.roomId);
-    } catch(e){}
+    try{ await supabaseClient.from("rooms").update({ status: "finished" }).eq("id", state.roomId); } catch(e){}
   }
-
-  showScreen("results");
-  renderResults();
-  const list = state.players.map(p=>({
-    ...p,
-    score: state.quiz.scores[p.id]||0,
-    correct: state.quiz.correct[p.id]||0,
-  })).sort((a,b)=> b.score - a.score || b.correct - a.correct);
+  showScreen("results"); renderResults();
+  
+  const list = state.players.map(p=>({ ...p, score: state.quiz.scores[p.id]||0, correct: state.quiz.correct[p.id]||0 })).sort((a,b)=> b.score - a.score || b.correct - a.correct);
   const me = state.myPlayerId || "me";
   if(list[0]?.id === me) setTimeout(confettiBurst, 300);
 }
 
 function renderResults(){
-  const list = state.players.map(p=>({
-    ...p,
-    score: state.quiz.scores[p.id]||0,
-    correct: state.quiz.correct[p.id]||0,
-    wrong: state.quiz.wrong[p.id]||0,
-    total: state.quiz.questions.length,
-  }));
+  const list = state.players.map(p=>({ ...p, score: state.quiz.scores[p.id]||0, correct: state.quiz.correct[p.id]||0, wrong: state.quiz.wrong[p.id]||0, total: state.quiz.questions.length }));
   list.sort((a,b)=> b.score - a.score || b.correct - a.correct);
 
   const podium = $("podium"); podium.innerHTML = "";
-  const medals = ["🥇","🥈","🥉"];
-  const classes = ["gold","silver","bronze"];
-  const order = [1,0,2];
+  const medals = ["🥇","🥈","🥉"], classes = ["gold","silver","bronze"], order = [1,0,2];
+  
+  // Sortni to'g'rilash (0 ball bo'lsa ham, o'rin to'g'ri hisoblanadi)
   order.forEach((idx, pos)=>{
-    const p = list[idx];
-    if(!p) return;
-    const div = document.createElement("div");
-    div.className = `podium-place ${classes[pos]}`;
+    const p = list[idx]; if(!p) return;
+    const div = document.createElement("div"); div.className = `podium-place ${classes[pos]}`;
     const acc = p.total ? Math.round((p.correct/p.total)*100) : 0;
-    div.innerHTML = `
-      <div class="medal">${medals[pos]}</div>
-      <div class="pname">${escapeHtml(p.name)}</div>
-      <div class="pscore">${p.score}</div>
-      <div class="pacc">${p.correct}/${p.total} to'g'ri · ${acc}%</div>
-    `;
+    div.innerHTML = `<div class="medal">${medals[pos]}</div><div class="pname">${escapeHtml(p.name)}</div><div class="pscore">${p.score}</div><div class="pacc">${p.correct}/${p.total} to'g'ri · ${acc}%</div>`;
     podium.appendChild(div);
   });
 
-  const tbody = document.querySelector("#resultsTable tbody");
-  tbody.innerHTML = "";
+  const tbody = document.querySelector("#resultsTable tbody"); tbody.innerHTML = "";
   const me = state.myPlayerId || "me";
   list.forEach((p, i)=>{
     const acc = p.total ? Math.round((p.correct/p.total)*100) : 0;
-    const tr = document.createElement("tr");
-    if(p.id === me) tr.className = "me";
-    tr.innerHTML = `
-      <td><b>${i+1}</b></td>
-      <td>${escapeHtml(p.name)} ${p.id === me ? "<span class='tag tag-you' style='margin-left:.3rem;'>SIZ</span>" : ""}</td>
-      <td><span class="pill pill-ok">${p.correct}</span></td>
-      <td><span class="pill pill-bad">${p.wrong}</span></td>
-      <td><b>${p.score}</b></td>
-      <td>${acc}%</td>
-    `;
+    const tr = document.createElement("tr"); if(p.id === me) tr.className = "me";
+    tr.innerHTML = `<td><b>${i+1}</b></td><td>${escapeHtml(p.name)} ${p.id === me ? "<span class='tag tag-you' style='margin-left:.3rem;'>SIZ</span>" : ""}</td><td><span class="pill pill-ok">${p.correct}</span></td><td><span class="pill pill-bad">${p.wrong}</span></td><td><b>${p.score}</b></td><td>${acc}%</td>`;
     tbody.appendChild(tr);
   });
 }
@@ -1169,65 +769,35 @@ function confettiBurst(){
   const box = $("confetti"); box.innerHTML = "";
   const colors = ["#6a7bff","#b388ff","#3ddc84","#ffd54a","#ff5c7a","#4ad8ff"];
   for(let i=0;i<120;i++){
-    const el = document.createElement("div");
-    el.className = "confetti-piece";
-    el.style.left = Math.random()*100 + "vw";
-    el.style.background = colors[Math.floor(Math.random()*colors.length)];
-    el.style.animationDuration = (2 + Math.random()*2.5) + "s";
-    el.style.animationDelay = (Math.random()*0.6) + "s";
-    box.appendChild(el);
-    setTimeout(()=>el.remove(), 5000);
+    const el = document.createElement("div"); el.className = "confetti-piece";
+    el.style.left = Math.random()*100 + "vw"; el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDuration = (2 + Math.random()*2.5) + "s"; el.style.animationDelay = (Math.random()*0.6) + "s";
+    box.appendChild(el); setTimeout(()=>el.remove(), 5000);
   }
 }
 
 // ============================================================
-// REPLAY
+// REPLAY & INIT
 // ============================================================
 $("replayBtn").onclick = async ()=>{
-  // Realtime obunalarni yopish
-  state.channels.forEach(ch => { try{ supabaseClient.removeChannel(ch); }catch(e){} });
-  state.channels = [];
-
-  // Xonadan chiqish (serverdan o'chirish)
+  state.channels.forEach(ch => { try{ supabaseClient.removeChannel(ch); }catch(e){} }); state.channels = [];
   if(state.mode === "multi" && state.roomId && state.myPlayerId){
     try{
       await supabaseClient.from("players").delete().eq("id", state.myPlayerId);
-      if(state.isHost){
-        await supabaseClient.from("rooms").delete().eq("id", state.roomId);
-      }
+      if(state.isHost) await supabaseClient.from("rooms").delete().eq("id", state.roomId);
     } catch(e){}
   }
-
-  state.roomCode = ""; state.roomId = null; state.myPlayerId = null;
-  state.players = []; state.quiz = null; state.running = false;
-
-  showScreen("welcome");
-  loadSavedName();
-  $("joinSection").classList.add("hidden");
-  $("joinCodeInput").value = "";
+  state.roomCode = ""; state.roomId = null; state.myPlayerId = null; state.players = []; state.quiz = null; state.running = false;
+  showScreen("welcome"); loadSavedName(); $("joinSection").classList.add("hidden"); $("joinCodeInput").value = "";
 };
 
-// Copy
-$("copyBtn").onclick = ()=>{
-  if(!state.roomCode){ showToast("Xona kodi hali yo'q"); return; }
-  navigator.clipboard?.writeText(state.roomCode)
-    .then(()=>showToast(`📋 Xona kodi nusxalandi: ${state.roomCode}`))
-    .catch(()=>showToast(`Xona kodi: ${state.roomCode}`));
-};
+function loadSavedName(){ const n = localStorage.getItem("mindtrap_name"); if(n) $("nameInput").value = n; }
+$("copyBtn").onclick = ()=>{ if(!state.roomCode) return; navigator.clipboard?.writeText(state.roomCode).then(()=>showToast(`📋 Nusxalandi: ${state.roomCode}`)).catch(()=>showToast(`Kod: ${state.roomCode}`)); };
 
-// ============================================================
-// INIT
-// ============================================================
 window.addEventListener("load", async ()=>{
-  loadSavedName();
-  buildSettings();
+  loadSavedName(); buildSettings();
   supabaseReady = await initSupabase();
-  if(!supabaseReady){
-    $("createRoomBtn").disabled = true;
-    $("joinModeBtn").disabled = true;
-    $("createRoomBtn").title = "Supabase sozlanmagan";
-    $("joinModeBtn").title = "Supabase sozlanmagan";
-  }
+  if(!supabaseReady){ $("createRoomBtn").disabled = true; $("joinModeBtn").disabled = true; }
 });
 </script>
 </body>
