@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lug'at kartochkalari</title>
+<style>
+/* Bitta ustun: yuklash -> to'plamlar -> kartochka */
+:root{--bg:#eef1f6;--card:#fff;--ink:#14213d;--dim:#5a6682;--line:#cdd5e4;--accent:#2b46c9;--on:#fff;--mark:#ffe45c;--ok:#1d7a4f;--bad:#b3362c;
+--word:'Literata',Georgia,serif;--ui:'Golos Text',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101522;--card:#1a2133;--ink:#e8ecf6;--dim:#9aa6c2;--line:#303a55;--accent:#8ea2ff;--on:#101522;--mark:#6b5c00;--ok:#63cf9b;--bad:#ff8d82;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101522;--card:#1a2133;--ink:#e8ecf6;--dim:#9aa6c2;--line:#303a55;--accent:#8ea2ff;--on:#101522;--mark:#6b5c00;--ok:#63cf9b;--bad:#ff8d82;color-scheme:dark}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui)}
+*{box-sizing:border-box}
+main{max-width:560px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+h1{font:700 30px/1.15 var(--word);margin:0}
+h1 mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit}
+h2{font:700 20px var(--word);margin:0}
+p{margin:0}.dim{color:var(--dim);font-size:14px}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+button,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;min-height:44px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
+button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:0}
+#drop{display:block;text-align:center;background:var(--card);border:2px dashed var(--accent);border-radius:14px;padding:28px 16px;cursor:pointer}
+#drop.over{background:var(--mark)}
+#drop b{display:block;font:700 21px var(--word)}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+#drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+#status{font-weight:500}#status.err{color:var(--bad)}
+textarea,input[type=text]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+summary{cursor:pointer;color:var(--accent);font-weight:500;padding:6px 0}
+#flip{width:100%;perspective:1200px;background:none;border:0;padding:0;text-align:center}
+.inner{display:grid;transform-style:preserve-3d;transition:transform .45s}
+#flip.back .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:280px;padding:28px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow-wrap:anywhere;box-shadow:0 6px 0 -1px var(--card),0 7px 0 -1px var(--line)}
+.face.b{transform:rotateY(180deg)}
+.big{font:700 clamp(30px,9vw,44px)/1.15 var(--word)}
+.tr{font:400 17px var(--word);color:var(--dim)}
+.ex{font:400 16px var(--word);border-top:1px solid var(--line);padding-top:12px}
+progress{width:100%;height:8px;accent-color:var(--accent)}
+#no{color:var(--bad)}#yes{color:var(--ok)}
+.answers button{flex:1;font-weight:700}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}}
+textarea{font-size:16px}input[type=password]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Rasmdan <mark>kartochka</mark></h1>
+<p class="dim">Lug'at sahifasini suratga oling, so'zlar yodlash uchun kartochkaga aylanadi.</p>
+</header>
+
+<section id="upload">
+<label id="drop">
+<b>Lug'at rasmini tashlang</b>
+<span class="dim">yoki bosib tanlang (tekis, yorug' va yaqindan olingan rasm)</span>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+</label>
+</section>
+<div class="row"><label for="ocrlang">Lug'at tili</label>
+<select id="ocrlang"><option value="eng+uzb">Inglizcha – o'zbekcha</option><option value="eng+rus">Inglizcha – ruscha</option><option value="rus+uzb">Ruscha – o'zbekcha</option><option value="eng">Faqat inglizcha</option></select></div>
+<div class="row"><label for="order">Kartochka tartibi</label>
+<select id="order"><option value="">Inglizcha → o'zbekcha</option><option value="1">O'zbekcha → inglizcha</option></select></div>
+<p id="status" role="status"></p>
+<details id="editor"><summary>So'zlarni tekshirish yoki qo'lda yozish</summary>
+<textarea id="manual" rows="8" placeholder="apple - olma&#10;book - kitob" aria-label="Har qatorga bitta so'z va tarjimasi"></textarea>
+<button id="addManual" class="primary" style="margin-top:8px">Kartochka qilish</button>
+</details>
+<details><summary>Aniqroq o'qish (ixtiyoriy, Gemini kaliti)</summary>
+<p class="dim" style="margin-bottom:8px">Google AI Studio'da olingan API kalitni qo'ysangiz, rasmni Gemini o'qiydi va o'zi tarjima, talaffuz hamda misol yozadi. Kalit faqat shu brauzerda saqlanadi va rasm Google'ga yuboriladi. Bu faylni kalit bilan birga hech kimga bermang.</p>
+<input type="password" id="key" placeholder="API kalit" autocomplete="off" aria-label="Gemini API kalit">
+</details>
+
+<section class="row"><select id="decks" class="grow" aria-label="To'plam"></select><button id="del">O'chirish</button></section>
+<p class="dim" id="saveNote"></p>
+
+<section id="study" style="display:flex;flex-direction:column;gap:14px">
+<div class="row"><span class="grow dim" id="count"></span><button id="shuffle">Aralashtirish</button></div>
+<progress id="bar" max="1" value="0" aria-label="Yodlangan so'zlar"></progress>
+<button id="flip" aria-live="polite"><span class="inner">
+<span class="face" id="front"></span><span class="face b" id="back"></span></span></button>
+<div class="row answers" id="answers"><button id="no">Bilmadim</button><button id="say">Eshitish</button><button id="yes">Bildim</button></div>
+<button id="again" class="primary" hidden>Boshidan takrorlash</button>
+<details><summary>Barcha so'zlarni ko'rish va tuzatish</summary><ul id="list"></ul></details>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const DEMO={id:"demo",name:"Namuna: inglizcha so'zlar",at:0,cards:[
+{w:"journey",tr:"/ˈdʒɜːni/",t:"sayohat, safar",ex:"The journey took two hours.",k:0},
+{w:"improve",tr:"/ɪmˈpruːv/",t:"yaxshilamoq",ex:"I want to improve my English.",k:0},
+{w:"brave",tr:"/breɪv/",t:"jasur",ex:"She is a brave girl.",k:0}]};
+let decks=[],cur=DEMO,queue=[],flipped=false,reverse=false,busy=false;
+
+function status(m,err){$("status").textContent=m;$("status").className=err?"err":""}
+function local(){try{localStorage.setItem("lugat",JSON.stringify(decks))}catch(e){}}
+function save(d){if(d!==DEMO)local()}
+function options(){
+ const s=$("decks");s.textContent="";
+ for(const d of decks.length?decks:[DEMO]){const o=document.createElement("option");o.value=d.id;o.textContent=d.name+" ("+d.cards.length+")";s.append(o)}
+ s.value=cur.id;$("del").hidden=cur===DEMO;
+}
+function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(){let q=cur.cards.filter(c=>!c.k);queue=q;flipped=false;show();list()}
+function open(d){cur=d;disarm();options();start()}
+function el(cls,text){const e=document.createElement("span");e.className=cls;e.textContent=text;return e}
+function show(){
+ const c=queue[0],f=$("front"),b=$("back"),known=cur.cards.filter(x=>x.k).length,n=cur.cards.length;
+ $("bar").value=n?known/n:0;$("count").textContent=known+" / "+n+" yodlandi";
+ f.textContent="";b.textContent="";$("flip").classList.toggle("back",flipped);
+ $("answers").hidden=!c;$("again").hidden=!!c;
+ $("flip").disabled=!c;
+ if(!c){f.append(el("big",n?"Barakalla!":"To'plam bo'sh"),el("tr",n?"Bu to'plamdagi hamma so'zni yodladingiz.":"Yangi rasm yuklang."));return}
+ const word=[el("big",c.w)];if(c.tr)word.push(el("tr",c.tr));
+ const mean=[el("big",c.t)];
+ const q=reverse?mean:word,a=reverse?word:mean;
+ f.append(...q,el("dim","Javobni ko'rish uchun bosing"));
+ b.append(...a);if(c.ex)b.append(el("ex",c.ex));
+ f.setAttribute("aria-hidden",flipped);b.setAttribute("aria-hidden",!flipped);
+}
+function answer(ok){const c=queue.shift();if(!c)return;if(ok)c.k=1;else queue.splice(Math.min(3,queue.length),0,c);
+ const go=()=>{show();save(cur)};
+ if(flipped){flipped=false;const i=document.querySelector(".inner");i.style.transition="none";go();i.offsetWidth;i.style.transition=""}else go()}
+function list(){
+ const u=$("list");u.textContent="";const d=cur;
+ d.cards.forEach(c=>{const li=document.createElement("li");
+  for(const key of reverse?["t","w"]:["w","t"]){const i=document.createElement("input");i.type="text";i.value=c[key];i.setAttribute("aria-label",key==="w"?"So'z":"Tarjima");i.onchange=()=>{c[key]=i.value;show();save(d)};li.append(i)}
+  const x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label",c.w+" so'zini o'chirish");
+  x.onclick=()=>{d.cards.splice(d.cards.indexOf(c),1);queue=queue.filter(q=>q!==c);flipped=false;options();show();list();save(d)};
+  li.append(x);u.append(li)});
+}
+function addDeck(cards){
+ const now=new Date();
+ const d={id:"d"+now.getTime().toString(36),at:now.getTime(),name:cards[0].w+" … "+now.toLocaleDateString("ru-RU"),cards};
+ decks.unshift(d);open(d);save(d);return d;
+}
+
+$("flip").onclick=()=>{if(!queue.length)return;flipped=!flipped;$("flip").classList.toggle("back",flipped);$("front").setAttribute("aria-hidden",flipped);$("back").setAttribute("aria-hidden",!flipped)};
+$("yes").onclick=()=>answer(true);$("no").onclick=()=>answer(false);
+$("again").onclick=()=>{cur.cards.forEach(c=>c.k=0);start();save(cur)};
+$("shuffle").onclick=()=>{queue=shuffled(queue);flipped=false;show()};
+$("order").onchange=()=>{reverse=!!$("order").value;try{localStorage.setItem("lugat-order",$("order").value)}catch(e){}flipped=false;show();list()};
+try{$("order").value=localStorage.getItem("lugat-order")||"";reverse=!!$("order").value}catch(e){}
+$("decks").onchange=e=>open(decks.find(d=>d.id===e.target.value)||DEMO);
+let armed=null;
+function disarm(){clearTimeout(armed);armed=null;$("del").textContent="O'chirish"}
+$("del").onclick=()=>{
+ if(!armed){$("del").textContent="Rostdan o'chirilsinmi?";armed=setTimeout(disarm,4000);return}
+ const d=cur;decks=decks.filter(x=>x!==d);local();
+ open(decks[0]||DEMO)};
+if(!window.speechSynthesis)$("say").hidden=true;
+$("say").onclick=()=>{const c=queue[0];if(!c)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.w);u.lang=/[а-яё]/i.test(c.w)?"ru-RU":/[؀-ۿ]/.test(c.w)?"ar-SA":/[가-힯]/.test(c.w)?"ko-KR":"en-US";u.rate=.9;speechSynthesis.speak(u)};
+$("addManual").onclick=()=>{
+ const cards=$("manual").value.split("\n").map(l=>{const m=l.match(/^(.*?)(?:\s+-\s+|\s*[=–—\t]\s*)(.*)$/)||l.match(/^(.+?)\s*-\s*(.+)$/);if(!m)return null;
+  let w=m[1].trim(),tr="";const p=w.match(/[\[\/][^\]\/]+[\]\/]/);if(p){tr=p[0];w=w.replace(p[0],"").trim()}
+  let t=m[2].trim();if(uzbek(w)&&!uzbek(t))[w,t]=[t,w];return w&&t?{w,t,tr,ex:"",k:0}:null}).filter(Boolean);
+ if(!cards.length){status("Har qatorni shunday yozing: apple - olma",true);return}
+ $("manual").value="";$("editor").open=false;addDeck(cards);status(cards.length+" ta kartochka tayyor.");$("study").scrollIntoView({behavior:"smooth"})};
+
+// Yozuvda o'zbekchaga xos belgi bormi (o', g', -moq)
+function uzbek(x){return /[og]['‘’ʻ`]|moq\b/i.test(x)}
+// Lug'at qatorini "so'z - tarjima" ko'rinishiga keltiradi
+function toLine(line){
+ let l=line.replace(/[|•·■●]/g," ").trim();
+ if(l.length<3||!/[a-zа-яё]{2}/i.test(l))return"";
+ const p=l.match(/\[[^\]]*\]|\/[^\/]{2,}\//);if(p){l=l.replace(p[0],"  ")}
+ let m=l.match(/^(.+?)(?:\s+[-–—=:]\s*|\s*[=–—]\s*|\t|\s{2,})(.+)$/)
+  ||l.match(/^([A-Za-z][A-Za-z' -]*?)\s+([А-Яа-яЁёЎўҚқҒғҲҳ].*)$/)
+  ||l.match(/^([^-\s]+)-([^-]+)$/)
+  ||l.match(/^(\S+)\s+(.+)$/);
+ const w=(m?m[1]:l).trim(),t=(m?m[2]:"").trim().replace(/^(n|v|adj|adv|prep|pron|conj)\.\s*/i,"");
+ return w+" - "+t;
+}
+async function ocr(files){
+ if(!window.Tesseract)throw new Error("Matn o'qish dasturi yuklanmadi. Internetni tekshirib, sahifani yangilang.");
+ let n=0;
+ const worker=await Tesseract.createWorker($("ocrlang").value.split("+"),1,{logger:m=>{if(m.status==="recognizing text")status((n+1)+"/"+files.length+"-rasm o'qilmoqda: "+Math.round(m.progress*100)+"%")}});
+ try{
+  await worker.setParameters({preserve_interword_spaces:"1"});
+  const lines=[];
+  for(;n<files.length;n++){const r=await worker.recognize(files[n]);lines.push(...r.data.text.split("\n").map(toLine).filter(Boolean))}
+  return lines;
+ }finally{await worker.terminate()}
+}
+function base64(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(file)})}
+async function gemini(files,key){
+ const cards=[];
+ for(let i=0;i<files.length;i++){
+  status((i+1)+"/"+files.length+"-rasm Gemini'da o'qilmoqda…");
+  const prompt='This image is a dictionary or vocabulary page. Return a JSON array of every legible word entry, each {"w":"word as printed","tr":"pronunciation in IPA or empty","t":"short meaning in '+($("ocrlang").value.endsWith("rus")?"Russian":"Uzbek (Latin script)")+'","ex":"one short simple example sentence in the word\'s language"}. Do not invent words that are not on the page.';
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
+   body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:files[i].type,data:await base64(files[i])}}]}],generationConfig:{responseMimeType:"application/json"}})});
+  if(!r.ok)throw new Error(r.status===429?"Gemini limiti tugadi. Birozdan keyin urinib ko'ring.":"Gemini xatosi ("+r.status+"). Kalitni tekshiring.");
+  const j=await r.json();
+  for(const o of JSON.parse(j.candidates[0].content.parts.map(p=>p.text||"").join("")))if(o.w&&o.t)cards.push({w:String(o.w),t:String(o.t),tr:String(o.tr||""),ex:String(o.ex||""),k:0});
+ }
+ return cards;
+}
+async function read(list){
+ const files=[...list].filter(f=>f.type.startsWith("image/"));
+ if(busy)return;
+ if(!files.length){status("Bu rasm emas. JPG yoki PNG tanlang.",true);return}
+ busy=true;status("Tayyorlanmoqda… birinchi marta bir daqiqacha ketishi mumkin.");
+ try{
+  const key=$("key").value.trim();
+  if(key){const cards=await gemini(files,key);if(!cards.length)throw new Error("Rasmda so'z topilmadi.");addDeck(cards);status(cards.length+" ta kartochka tayyor.")}
+  else{const lines=await ocr(files);if(!lines.length)throw new Error("Rasmda so'z topilmadi. Tiniqroq suratga oling.");
+   $("manual").value=lines.join("\n");$("editor").open=true;status(lines.length+" ta qator o'qildi. Xatolarini tuzating va \"Kartochka qilish\" tugmasini bosing.")}
+ }catch(e){status(e instanceof Error&&!(e instanceof TypeError)&&!(e instanceof SyntaxError)?e.message:"Rasmni o'qib bo'lmadi. Internetni tekshirib, yana urinib ko'ring.",true)}
+ busy=false;$("file").value="";
+}
+$("file").onchange=e=>read(e.target.files);
+const drop=$("drop");
+addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over")});
+addEventListener("dragleave",e=>{if(!e.relatedTarget)drop.classList.remove("over")});
+addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");if(e.dataTransfer)read(e.dataTransfer.files)});
+addEventListener("paste",e=>{if(e.clipboardData&&e.clipboardData.files.length)read(e.clipboardData.files)});
+try{$("key").value=localStorage.getItem("lugat-key")||""}catch(e){}
+$("key").onchange=()=>{try{localStorage.setItem("lugat-key",$("key").value.trim())}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem("lugat")||"[]");if(Array.isArray(s))decks=s}catch(e){}
+open(decks[0]||DEMO);
+})();
+</script>
+</body>
+</html>
